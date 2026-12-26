@@ -2321,6 +2321,214 @@ render();renderTrainerHud();$('clock').textContent=fmt(remaining);const welcomed
 .mode-pill.active{background:var(--brown);color:#fff8ed;border-color:var(--brown)}
 @media(max-width:850px){.focus-modes{justify-content:flex-start}}
 </style>
+
+<style id="v31-timer-brown-skin">
+/* V31: timer-only palette correction. Keep the existing timer structure and controls. */
+#view-timer .center-terminal .timer-card{
+  display:grid!important;
+  grid-template-columns:minmax(220px,.82fr) minmax(0,1.18fr)!important;
+  grid-template-areas:"art main" "dock dock"!important;
+  align-items:center!important;
+  gap:10px 28px!important;
+  min-height:590px!important;
+  padding:clamp(22px,4vw,46px)!important;
+  overflow:hidden!important;
+  text-align:center!important;
+  color:#49352d!important;
+  background:#fff3df!important;
+  border:1px solid #dfcdb6!important;
+  border-radius:28px!important;
+  box-shadow:0 18px 50px #7b56301a!important;
+}
+#view-timer .center-terminal .timer-card:before,
+#view-timer .center-terminal .timer-card:after{
+  content:none!important;display:none!important;
+}
+#view-timer .center-terminal .timer-card .timer-art{
+  grid-area:art!important;
+  align-self:center!important;
+  justify-self:stretch!important;
+  min-width:0!important;
+  height:340px!important;
+  min-height:250px!important;
+  border-radius:24px!important;
+  overflow:hidden!important;
+  background:#f7e9d5!important;
+}
+#view-timer .center-terminal .timer-card .timer-art>img:first-child{
+  width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center 62%!important;
+  display:block!important;mix-blend-mode:multiply!important;
+  filter:saturate(.92)!important;
+}
+#view-timer .center-terminal .timer-card .timer-art .partner-mini{
+  width:92px!important;height:92px!important;
+  object-fit:contain!important;
+}
+#view-timer .center-terminal .timer-card .timer-main{
+  grid-area:main!important;min-width:0!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  padding:12px 0!important;
+}
+#view-timer .center-terminal .timer-card .timer{
+  color:#49352d!important;
+  text-shadow:none!important;
+  font-family:Inter,"Avenir Next",system-ui,sans-serif!important;
+  font-size:clamp(100px,12vw,176px)!important;
+  line-height:.98!important;letter-spacing:-.075em!important;
+  font-weight:800!important;margin:0 0 16px!important;
+}
+#view-timer .center-terminal .timer-card .timer-label{
+  color:#6d5144!important;font-size:15px!important;
+  letter-spacing:3px!important;font-weight:800!important;
+}
+#view-timer .center-terminal .timer-card .eyebrow{display:none!important}
+#view-timer .center-terminal .timer-card .track{
+  width:100%!important;max-width:600px!important;height:7px!important;
+  background:#eadbc7!important;border:0!important;margin:25px 0 9px!important;
+}
+#view-timer .center-terminal .timer-card .progress{
+  background:linear-gradient(90deg,#e86c62,#e9b75a)!important;
+  box-shadow:none!important;
+}
+#view-timer .center-terminal .timer-card .timer-progress-meta{
+  width:100%!important;max-width:600px!important;color:#a28a76!important;
+}
+#view-timer .center-terminal .timer-card .timer-view-toggle{
+  margin:4px 0 18px!important;
+}
+#view-timer .center-terminal .timer-card .timer-view-toggle .btn{
+  background:#fff9ef!important;border:1px solid #dfcdb6!important;
+  color:#49352d!important;border-radius:999px!important;box-shadow:none!important;
+}
+#view-timer .center-terminal .timer-card .controls{
+  display:flex!important;justify-content:center!important;gap:10px!important;
+  flex-wrap:wrap!important;margin:8px auto 0!important;
+  width:100%!important;max-width:650px!important;
+}
+#view-timer .center-terminal .timer-card .controls .btn{
+  min-height:48px!important;padding:12px 22px!important;
+  border-radius:999px!important;border:1px solid #dfcdb6!important;
+  background:#fff9ef!important;color:#49352d!important;
+  box-shadow:none!important;font-size:14px!important;
+}
+#view-timer .center-terminal .timer-card .controls #start{
+  min-width:220px!important;min-height:66px!important;
+  background:#49352d!important;color:#fff8ed!important;
+  border-color:#49352d!important;font-size:19px!important;
+}
+#view-timer .center-terminal .timer-card .break-setting{
+  min-height:48px!important;padding:7px 12px!important;
+  border-radius:999px!important;background:#fff8ed!important;
+  border:1px solid #dfcdb6!important;color:#49352d!important;
+}
+#view-timer .center-terminal .timer-card .break-setting input{
+  background:#fff!important;border:1px solid #dfcdb6!important;
+  color:#49352d!important;border-radius:10px!important;
+}
+#view-timer .center-terminal .timer-card .timer-options{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  gap:14px!important;flex-wrap:wrap!important;margin:18px auto 0!important;
+}
+#view-timer .center-terminal .timer-card .strict-toggle{
+  display:inline-flex!important;align-items:center!important;gap:11px!important;
+  padding:7px 0!important;background:transparent!important;border:0!important;
+  box-shadow:none!important;color:#49352d!important;
+}
+#view-timer .center-terminal .timer-card .strict-toggle input{
+  appearance:none!important;-webkit-appearance:none!important;
+  width:48px!important;height:27px!important;flex:0 0 48px!important;
+  margin:0!important;border-radius:99px!important;background:#d8cbbb!important;
+  border:0!important;position:relative!important;cursor:pointer!important;
+}
+#view-timer .center-terminal .timer-card .strict-toggle input:after{
+  content:""!important;position:absolute!important;top:3px!important;left:3px!important;
+  width:21px!important;height:21px!important;border-radius:50%!important;
+  background:#fffaf2!important;box-shadow:0 1px 4px #0002!important;
+}
+#view-timer .center-terminal .timer-card .strict-toggle input:checked{
+  background:#6c9a76!important;
+}
+#view-timer .center-terminal .timer-card .strict-toggle input:checked:after{
+  transform:translateX(21px)!important;
+}
+#view-timer .center-terminal .timer-card .strict-toggle small,
+#view-timer .center-terminal .timer-card .hint,
+#view-timer .center-terminal .timer-card .timer-hint{
+  color:#9a8574!important;
+}
+#view-timer .center-terminal .timer-card .battle-credit{
+  background:#f4e7d3!important;border:1px solid #dfcdb6!important;
+  color:#8a705c!important;box-shadow:none!important;
+}
+#view-timer .center-terminal .timer-card .timer-dock{
+  grid-area:dock!important;
+  display:grid!important;grid-template-columns:1.15fr 1.15fr 1fr!important;
+  align-items:center!important;gap:18px!important;margin-top:6px!important;
+  padding:16px 20px!important;text-align:left!important;
+  background:#fff9ef!important;border:1px solid #dfcdb6!important;
+  border-radius:24px!important;
+}
+#view-timer .center-terminal .timer-card .timer-dock .dock-cell{
+  min-width:0!important;padding:2px 12px!important;
+  border-right:1px solid #dfcdb6!important;
+}
+#view-timer .center-terminal .timer-card .timer-dock .dock-cell:last-child{
+  border-right:0!important;
+}
+#view-timer .center-terminal .timer-card .timer-dock label{
+  color:#9a806c!important;font-size:11px!important;
+  font-weight:800!important;letter-spacing:1px!important;
+}
+#view-timer .center-terminal .timer-card .timer-dock select{
+  width:100%!important;background:transparent!important;border:0!important;
+  color:#49352d!important;font-size:17px!important;font-weight:700!important;
+  box-shadow:none!important;
+}
+#view-timer .center-terminal .timer-card .timer-dock .preset{
+  padding:7px 10px!important;border-radius:10px!important;
+  background:#fff!important;border:1px solid #dfcdb6!important;
+  color:#49352d!important;font-size:12px!important;
+}
+#view-timer .center-terminal .timer-card .timer-dock .preset.active{
+  background:#f5d56f!important;border-color:#e7bd4f!important;color:#49352d!important;
+}
+#view-timer .center-terminal .timer-card .timer-dock .today-focus{
+  color:#49352d!important;font-size:23px!important;font-weight:800!important;
+}
+#view-timer .center-terminal .timer-card .timer-dock .today-focus small{
+  color:#9a806c!important;
+}
+#view-timer .center-terminal .timer-card .timer-quote{
+  color:#a58c77!important;
+}
+@media(max-width:850px){
+  #view-timer .center-terminal .timer-card{
+    grid-template-columns:1fr!important;
+    grid-template-areas:"art" "main" "dock"!important;
+    min-height:unset!important;
+  }
+  #view-timer .center-terminal .timer-card .timer-art{
+    height:220px!important;max-width:430px!important;width:100%!important;
+    justify-self:center!important;
+  }
+  #view-timer .center-terminal .timer-card .timer-dock{
+    grid-template-columns:1fr!important;gap:10px!important;
+  }
+  #view-timer .center-terminal .timer-card .timer-dock .dock-cell{
+    border-right:0!important;border-bottom:1px solid #dfcdb6!important;padding:10px 4px!important;
+  }
+  #view-timer .center-terminal .timer-card .timer-dock .dock-cell:last-child{border:0!important}
+}
+@media(max-width:520px){
+  #view-timer .center-terminal .timer-card{padding:20px 14px!important;border-radius:20px!important}
+  #view-timer .center-terminal .timer-card .timer-art{height:180px!important}
+  #view-timer .center-terminal .timer-card .timer{font-size:clamp(70px,18vw,100px)!important}
+  #view-timer .center-terminal .timer-card .controls #start{width:100%!important;min-width:0!important}
+}
+</style>
+
 </body></html>
 
 <style id="pokestudy-polish-v2">
