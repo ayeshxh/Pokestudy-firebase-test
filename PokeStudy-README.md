@@ -74,3 +74,13 @@ PokéStudy is an unofficial fan-made study project and is not affiliated with Ni
 - Battle Stadium now presents both trainers, their portraits, HP bars, move choices, switch controls and party indicators.
 - Each rival brings a three-Pokémon team. Victory rewards are granted after all three opponents are defeated.
 - Battle opponents and Pokémon artwork are loaded from online sprite/API sources, so an internet connection is required. This is a lightweight fan-made battle system, not a full official Pokémon battle simulator.
+
+
+## Latest usability and achievement refinements
+
+- The Pokédex now has a prominent close control at the top of the panel as well as a full-width close control at the bottom.
+- Species-list artwork falls back to the standard Pokémon sprite if official artwork fails to load.
+- Trainer badges are presented as a readable badge case with earned/locked states and clear descriptions.
+- Added study-focused achievements for session counts, long focus sessions, subject consistency, total study hours and streaks, alongside Pokédex, Poké Ball and battle achievements.
+- After a battle ends, the move/switch panel is hidden and a clear result panel appears instead of leaving an empty command area.
+- Existing saved progress and the existing badge milestone calculations remain based on the saved study history, caught Pokémon, inventory and battle-win count.
