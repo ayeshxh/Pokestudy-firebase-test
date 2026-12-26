@@ -2398,4 +2398,91 @@ render();renderTrainerHud();$('clock').textContent=fmt(remaining);const welcomed
 .dex-device::before{display:none!important;content:none!important}
 .dex-device{background:linear-gradient(145deg,#e94b59,#c92e43)!important}
 .dex-device-screen{box-shadow:0 0 0 3px #f7e7c6,inset 0 0 0 2px #517d88!important}
+
+/* ===== PokéStudy Focus Terminal: clean, atmospheric timer refresh ===== */
+:root{--focus-ink:#eafaff;--focus-muted:#a9d4dc;--focus-cyan:#56d8ed;--focus-red:#f05a68;--focus-gold:#ffd86d;--focus-navy:#071a35}
+.timer-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ min-height:590px;padding:clamp(26px,4vw,48px)!important;
+ border:1px solid rgba(133,230,245,.65)!important;border-radius:26px!important;
+ color:var(--focus-ink)!important;text-align:center!important;
+ background:
+  radial-gradient(ellipse at 50% 44%,rgba(31,105,143,.82) 0%,rgba(13,53,88,.96) 42%,#071a35 100%)!important;
+ box-shadow:0 22px 55px rgba(3,22,48,.28),inset 0 0 0 5px rgba(111,224,239,.08),inset 0 0 55px rgba(37,169,203,.12)!important;
+}
+.timer-card:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;
+ background:
+  radial-gradient(circle at 50% 48%,transparent 0 19%,rgba(110,225,244,.13) 19.2% 19.55%,transparent 19.8% 29%,rgba(255,216,109,.12) 29.2% 29.5%,transparent 29.8% 41%,rgba(110,225,244,.08) 41.2% 41.45%,transparent 41.8%),
+  radial-gradient(circle at 13% 18%,rgba(88,220,239,.22) 0 2px,transparent 3px),
+  radial-gradient(circle at 82% 27%,rgba(255,216,109,.5) 0 2px,transparent 4px),
+  radial-gradient(circle at 19% 78%,rgba(255,255,255,.35) 0 1px,transparent 3px),
+  radial-gradient(circle at 89% 79%,rgba(88,220,239,.35) 0 2px,transparent 4px),
+  repeating-linear-gradient(135deg,transparent 0 34px,rgba(116,220,235,.025) 35px 36px,transparent 37px 70px);
+ opacity:1;
+}
+.timer-card:after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ width:min(48vw,390px);aspect-ratio:1;left:50%;top:46%;transform:translate(-50%,-50%);
+ border-radius:50%;border:1px solid rgba(103,224,241,.12);
+ box-shadow:0 0 0 24px rgba(103,224,241,.025),0 0 0 48px rgba(255,216,109,.02),0 0 70px rgba(44,192,226,.12);
+}
+.timer-card>*{position:relative;z-index:1}
+.timer-card .eyebrow{color:#a8eaf2!important;letter-spacing:2.6px!important;font-size:11px!important}
+.timer-card .timer{color:#fff4c7!important;font-family:"Trebuchet MS","Arial Rounded MT Bold",system-ui,sans-serif!important;font-size:clamp(82px,11vw,126px)!important;font-weight:900!important;letter-spacing:-5px!important;text-shadow:0 0 12px rgba(255,237,174,.4),0 0 38px rgba(96,221,238,.28)!important;margin:22px 0 5px!important}
+.timer-card .timer-label{color:#c6edf0!important;font-size:12px!important;font-weight:800!important;letter-spacing:2px!important;text-transform:uppercase}
+.timer-card .track{height:9px!important;background:rgba(3,21,43,.75)!important;border:1px solid rgba(130,225,238,.45)!important;margin:26px 0 12px!important}
+.timer-card .progress{background:linear-gradient(90deg,#45d5ee,#b3f4e4,#ffdc76)!important;box-shadow:0 0 15px rgba(69,213,238,.55)!important}
+.timer-card .timer-progress-meta{color:#a9d4dc!important;font-size:11px!important}
+.timer-card .timer-view-toggle{margin:12px 0 20px!important}
+.timer-card .timer-view-toggle .btn{min-width:116px!important;border-radius:999px!important;background:rgba(231,249,244,.96)!important;color:#16415a!important;border:1px solid rgba(255,255,255,.6)!important;box-shadow:0 4px 0 rgba(3,24,46,.25)!important}
+.timer-card .controls{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;width:min(100%,680px)!important;margin:20px auto 0!important;align-items:stretch!important}
+.timer-card .controls .btn{min-height:48px!important;border-radius:13px!important;font-size:12px!important;letter-spacing:.45px!important;padding:12px 10px!important;box-shadow:0 4px 0 rgba(3,24,46,.24)!important}
+.timer-card .controls #start{background:linear-gradient(180deg,#ff7180,#e8485b)!important;color:white!important;box-shadow:0 5px 0 #a92e48!important}
+.timer-card .controls #reset{background:#e9f5e7!important;color:#214b60!important}
+.timer-card .controls #finish{background:linear-gradient(180deg,#c7efc3,#8ed49b)!important;color:#164b4a!important}
+.timer-card .controls #startBreak{background:#dff7f2!important;color:#164b60!important}
+.timer-card .controls #fullscreenTimer{background:linear-gradient(180deg,#ffe58b,#f2bd48)!important;color:#31485a!important}
+.timer-card .break-setting{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:46px!important;padding:7px 10px!important;border:1px solid rgba(154,220,223,.55)!important;border-radius:13px!important;background:rgba(222,247,243,.96)!important;color:#164b60!important;font-size:10px!important;font-weight:900!important}
+.timer-card .break-setting input{width:54px!important;padding:8px 5px!important;text-align:center!important;border:1px solid #b9d8d6!important;border-radius:9px!important;background:#fff9e9!important;color:#193e57!important}
+.timer-card .timer-options{display:flex!important;justify-content:center!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important;margin:14px auto 0!important}
+.timer-card .strict-toggle{background:rgba(255,226,143,.98)!important;border:1px solid #e8bd50!important;border-radius:13px!important;padding:10px 14px!important;color:#29485a!important;box-shadow:0 3px 0 rgba(3,24,46,.2)!important}
+.timer-card .strict-toggle small{color:#64777b!important}
+.timer-card .battle-credit{background:rgba(218,247,242,.96)!important;color:#24566a!important;border:1px solid rgba(255,255,255,.6)!important;border-radius:999px!important;padding:10px 14px!important;font-size:11px!important;font-weight:900!important}
+.timer-card .hint{color:#b4dbe0!important}
+.timer-card .partner-cheer{color:#fff0ae!important}
+.timer-card .companion{width:min(100%,520px)!important;margin:20px auto 0!important;padding:12px 16px!important;border:1px solid rgba(129,225,235,.3)!important;border-radius:18px!important;background:rgba(5,27,53,.48)!important;backdrop-filter:blur(8px)!important;text-align:left!important}
+.timer-card .companion .mon-img{width:76px!important;height:76px!important;object-fit:contain!important;filter:drop-shadow(0 0 12px rgba(115,224,238,.45))!important}
+.timer-card .companion-name{color:#fff1bd!important}
+.timer-card .xpbar{background:rgba(255,255,255,.18)!important}
+.timer-card .xpfill{background:linear-gradient(90deg,#53d9ed,#ffe17a)!important}
+.timer-card .evolution-status{color:#a9e9ef!important}
+.timer-card .evolve-btn{background:linear-gradient(135deg,#ffe98b,#ffbd59)!important;color:#183d57!important}
+
+/* Focus mode: the entire viewport becomes the timer's Pokémon energy field. */
+.timer-focus-fullscreen,.timer-card:fullscreen{
+ width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-width:none!important;max-height:none!important;
+ position:fixed!important;inset:0!important;z-index:9999!important;border-radius:0!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
+ padding:clamp(24px,5vw,72px)!important;
+ background:
+  radial-gradient(ellipse at 50% 45%,rgba(23,91,130,.92) 0%,rgba(10,43,76,.98) 42%,#06152e 100%)!important;
+}
+.timer-focus-fullscreen:before,.timer-card:fullscreen:before{background-size:auto,auto,auto,auto,auto,76px 76px!important;opacity:1!important}
+.timer-focus-fullscreen:after,.timer-card:fullscreen:after{width:min(72vh,56vw,560px)!important;top:45%!important}
+.timer-focus-fullscreen .timer,.timer-card:fullscreen .timer{font-size:clamp(112px,19vw,230px)!important;margin:18px 0 6px!important}
+.timer-focus-fullscreen .controls,.timer-card:fullscreen .controls{width:min(100%,720px)!important;margin-top:24px!important}
+.timer-focus-fullscreen .companion,.timer-card:fullscreen .companion{width:min(560px,88vw)!important}
+.timer-focus-fullscreen .timer-options,.timer-card:fullscreen .timer-options{margin-top:16px!important}
+@media(max-width:700px){
+ .timer-card{min-height:unset!important;padding:26px 16px!important}
+ .timer-card .controls{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .timer-card .controls #start{grid-column:1/-1}
+ .timer-card .timer{font-size:clamp(72px,17vw,112px)!important;letter-spacing:-3px!important}
+ .timer-focus-fullscreen,.timer-card:fullscreen{padding:22px 14px!important}
+ .timer-focus-fullscreen .timer,.timer-card:fullscreen .timer{font-size:clamp(78px,20vw,145px)!important}
+ .timer-focus-fullscreen .controls,.timer-card:fullscreen .controls{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:420px!important}
+}
+@media(prefers-reduced-motion:no-preference){.timer-card:before{animation:focusDrift 26s linear infinite}@keyframes focusDrift{to{background-position:0 0,12px 18px,-14px 20px,16px -10px,-18px 12px,76px 76px}}}
+
 </style>
