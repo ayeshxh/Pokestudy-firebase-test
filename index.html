@@ -2526,6 +2526,13 @@ render();renderTrainerHud();$('clock').textContent=fmt(remaining);const welcomed
 .mode-pill.active{background:var(--brown);color:#fff8ed;border-color:var(--brown)}
 @media(max-width:850px){.focus-modes{justify-content:flex-start}}
 </style>
+
+<style id="minimal-trainer-strip-removal">
+/* Minimal requested adjustment: remove the separate trainer identity strip so the existing timer box moves up. */
+#trainerIdentity, #trainerHud { display:none !important; }
+/* Do not add replacement spacing; let the existing timer container naturally move into the freed space. */
+</style>
+
 </body></html>
 
 <style id="pokestudy-polish-v2">
