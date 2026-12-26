@@ -2374,6 +2374,121 @@ render();renderTrainerHud();$('clock').textContent=fmt(remaining);const welcomed
 @media(max-width:440px){#view-timer .center-terminal .timer-dock{grid-template-columns:1fr!important}#view-timer .center-terminal .controls #start{width:100%!important}}
 </style>
 
+
+<style id="v33-compact-controls-and-trainer">
+/* V33: compact only the timer controls and restore the chosen trainer in the header. */
+/* Keep the approved header/nav geometry; use its existing trainer identity element. */
+#trainerIdentity{
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  margin:0 0 0 auto!important;
+  padding:6px 11px!important;
+  width:auto!important;
+  max-width:240px!important;
+  order:3!important;
+  border:1px solid #dfcdb6!important;
+  border-radius:999px!important;
+  background:#fff8ed!important;
+  box-shadow:none!important;
+  color:#49352d!important;
+}
+#trainerIdentity .trainer-identity-label{
+  color:#967b68!important;
+  font-size:9px!important;
+  letter-spacing:1px!important;
+  white-space:nowrap!important;
+}
+#trainerIdentity strong{
+  color:#49352d!important;
+  font-size:13px!important;
+  white-space:nowrap!important;
+}
+#trainerIdentity #changeTrainer{
+  padding:5px 9px!important;
+  min-height:28px!important;
+  border-radius:999px!important;
+  background:#f2e4d2!important;
+  border:1px solid #dfcdb6!important;
+  color:#49352d!important;
+  font-size:10px!important;
+}
+#view-timer .center-terminal .controls{
+  display:flex!important;
+  flex-direction:row!important;
+  justify-content:center!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:9px!important;
+  width:100%!important;
+  max-width:900px!important;
+  margin:12px auto 0!important;
+}
+#view-timer .center-terminal .controls .btn{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:92px!important;
+  min-height:36px!important;
+  padding:8px 14px!important;
+  font-size:11px!important;
+  white-space:nowrap!important;
+}
+#view-timer .center-terminal .controls #start{
+  min-width:150px!important;
+  min-height:42px!important;
+  padding:9px 20px!important;
+  font-size:13px!important;
+}
+#view-timer .center-terminal .break-setting{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:120px!important;
+  min-height:36px!important;
+  padding:5px 9px!important;
+  gap:6px!important;
+  white-space:nowrap!important;
+}
+#view-timer .center-terminal .break-setting input{
+  width:38px!important;
+  min-width:38px!important;
+}
+#view-timer .center-terminal .timer-view-toggle{
+  display:flex!important;
+  justify-content:center!important;
+  gap:8px!important;
+  flex-wrap:wrap!important;
+}
+#view-timer .center-terminal .timer-view-toggle .btn{
+  width:auto!important;
+  min-width:105px!important;
+  min-height:34px!important;
+  padding:7px 12px!important;
+  font-size:11px!important;
+}
+#view-timer .center-terminal .timer-options{
+  gap:10px!important;
+  margin:12px auto 0!important;
+}
+#view-timer .center-terminal .strict-toggle{
+  width:auto!important;
+  max-width:280px!important;
+  min-height:46px!important;
+  padding:6px 12px!important;
+  border-radius:14px!important;
+}
+@media(max-width:760px){
+  #trainerIdentity{max-width:100%;margin:8px 0 0 auto!important}
+  #view-timer .center-terminal .controls .btn{min-width:82px!important;padding:7px 10px!important}
+  #view-timer .center-terminal .controls #start{min-width:135px!important}
+}
+</style>
+
 </body></html>
 
 <style id="pokestudy-polish-v2">
