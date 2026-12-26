@@ -84,3 +84,14 @@ PokéStudy is an unofficial fan-made study project and is not affiliated with Ni
 - Added study-focused achievements for session counts, long focus sessions, subject consistency, total study hours and streaks, alongside Pokédex, Poké Ball and battle achievements.
 - After a battle ends, the move/switch panel is hidden and a clear result panel appears instead of leaving an empty command area.
 - Existing saved progress and the existing badge milestone calculations remain based on the saved study history, caught Pokémon, inventory and battle-win count.
+
+
+## Pokédex scanner, battle feedback and regional badge catalogue
+
+- The Pokédex device now displays the selected Pokémon's name and Pokédex number on its left screen.
+- Species lookup has an animated scanning state with a moving scan beam, scan lines, rotating loading indicator and pulsing blue lens.
+- The device's hardware controls now work: scan again, move to the previous/next species, and jump to species information, stats, evolution family, field data and battle profile.
+- Battle moves now trigger a visible lunge, opponent flinch and impact label.
+- The trainer identity is displayed once in the trainer HUD; the duplicate header identity is hidden.
+- Improved contrast for the Pokédex launch-card supporting text.
+- Added a regional badge catalogue covering Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola grand trials, Galar and Paldea, alongside the study achievement badge case. Regional insignias are shown as an unearned catalogue; actual Gym Leader challenge/reward progression still needs a dedicated Gym battle mode.

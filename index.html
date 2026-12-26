@@ -971,6 +971,64 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 .battle-result-actions[hidden],.battle-command-panel[hidden]{display:none!important}
 @media(max-width:560px){.dex-panel-top{align-items:flex-start}.dex-close-top{min-height:38px;padding:0 10px;font-size:10px}.badge-list{grid-template-columns:1fr!important}.badge-card{min-height:68px}}
 
+
+/* Pokédex scanner animation and functional hardware */
+.dex-left-screen{position:relative}
+.dex-brand{max-width:90%;font-size:clamp(14px,2vw,22px);color:#fff4d5;text-shadow:0 2px 0 #0008;overflow-wrap:anywhere}
+.dex-left-screen img{position:relative;z-index:2;transition:opacity .25s,filter .25s}
+.dex-scan-status{font:900 9px ui-monospace,monospace;letter-spacing:1.5px;color:#8ee9ff;margin-top:5px;z-index:2}
+.dex-scan-beam{position:absolute;left:5%;right:5%;top:18%;height:3px;background:#6eeaff;box-shadow:0 0 8px 4px #3edbff99;opacity:0;z-index:4;pointer-events:none}
+.dex-detail.scanning .dex-scan-beam{opacity:1;animation:dexScanSweep 1.15s ease-in-out infinite alternate}
+.dex-detail.scanning .dex-left-screen:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 9px,#7beaff12 10px 12px);z-index:3;pointer-events:none;animation:dexScanFlicker .16s linear infinite}
+.dex-detail.scanning .dex-lens{animation:dexBluePulse .7s ease-in-out infinite alternate}
+.dex-lens{transition:filter .2s}
+.dex-control-dot{cursor:pointer;box-shadow:0 0 0 0 #55dfff}
+.dex-control-dot:hover,.dex-control-dot:focus-visible{background:#20b8ec;box-shadow:0 0 12px 5px #39d7ff;outline:2px solid #dffaff}
+.dex-control-pad,.dex-control-square{cursor:pointer}
+.dex-control-pad{background:transparent;border:0;color:#e4f6ff;font-size:30px;text-shadow:0 0 7px #2ed8ff;padding:4px}
+.dex-keypad button{border:2px solid #152b3b;border-radius:5px;background:linear-gradient(#35c8ff,#0784c6);color:#fff;font:900 8px ui-monospace,monospace;letter-spacing:.3px;cursor:pointer;box-shadow:inset 0 2px #a9f0ff,0 2px 0 #071c2c;min-width:0}
+.dex-keypad button:hover,.dex-keypad button:focus-visible{filter:brightness(1.25);transform:translateY(-1px);outline:2px solid #fff}
+.dex-scan-loading{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#234e68;text-align:center}
+.dex-scan-loading strong{font:900 12px ui-monospace,monospace;letter-spacing:1.4px}
+.dex-scan-loading small{font-size:11px;color:#557b82}
+.dex-loading-orbit{width:42px;height:42px;border:4px solid #b6d7d1;border-top-color:#159bd0;border-right-color:#159bd0;border-radius:50%;animation:dexOrbit .8s linear infinite;box-shadow:0 0 14px #36c9ef55}
+.dex-scan-error{padding:24px;text-align:center;color:#234e68}
+.dex-scan-error p{color:#52747a}
+.dex-target-flash{animation:dexTargetFlash .7s ease}
+.dex-panel .hint,.dex-panel p{color:#456c73!important;opacity:1}
+.dex-panel .eyebrow{color:#5b7a6c!important}
+@keyframes dexScanSweep{from{top:16%}to{top:82%}}
+@keyframes dexBluePulse{from{filter:brightness(.8);box-shadow:0 0 0 3px #18334a,inset 0 0 8px #003b79}to{filter:brightness(1.7);box-shadow:0 0 0 4px #a5f4ff,0 0 18px 8px #37dfff,inset 0 0 16px #8cefff}}
+@keyframes dexOrbit{to{transform:rotate(360deg)}}
+@keyframes dexScanFlicker{50%{opacity:.4}}
+@keyframes dexTargetFlash{50%{background:#fff0a8;box-shadow:0 0 0 4px #f3d05a}}
+.battle-side{position:relative}
+.battle-side.move-cast .battle-creature img{animation:moveLunge .42s ease}
+.battle-side.move-hit .battle-creature img{animation:moveFlinch .42s ease}
+.battle-impact{position:absolute;z-index:5;left:50%;top:45%;transform:translate(-50%,-50%);padding:8px 12px;border-radius:20px;background:#fff2b5;border:2px solid #d7a92d;color:#173e56;font:900 11px ui-monospace,monospace;animation:impactPop .8s ease forwards;pointer-events:none}
+@keyframes moveLunge{50%{transform:translateX(24px) scale(1.08);filter:drop-shadow(0 0 10px #fff07b)}}
+@keyframes moveFlinch{25%,75%{transform:translateX(9px);filter:brightness(1.8)}50%{transform:translateX(-8px)}}
+@keyframes impactPop{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-95%) scale(.95)}}
+
+
+/* Single trainer identity; the sprite HUD is the canonical display */
+#trainerIdentity{display:none!important}
+.dex-launch-card p{color:#496d72!important;opacity:1!important;font-weight:600;line-height:1.55}
+.dex-launch-card .view-kicker{color:#9b7b31!important;font-weight:900}
+.dex-launch-card h3{color:#214e63!important}
+
+
+.regional-badge-case{margin-top:22px;padding:16px;border:2px solid #b9cbb9;border-radius:16px;background:linear-gradient(145deg,#f8f4df,#e7f0e5)}
+.regional-badge-heading{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:12px;color:#244d60;font:900 12px ui-monospace,monospace;letter-spacing:.7px}
+.regional-badge-heading small{font:600 10px system-ui;color:#607d72;letter-spacing:0}
+.regional-badge-region{padding:12px 0;border-top:1px solid #cbd8c9}
+.regional-badge-region h4{margin:0 0 9px;color:#315e70;font:900 11px ui-monospace,monospace;letter-spacing:1px}
+.regional-badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}
+.regional-badge-item{display:flex;min-height:88px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 5px;background:#f8f1db;border:1px solid #c5c9ae;border-bottom:3px solid #a7b59d;border-radius:10px;text-align:center}
+.regional-gem{width:34px;height:34px;display:grid;place-items:center;border-radius:50% 42% 50% 42%;border:2px solid #9a9b75;background:radial-gradient(circle at 35% 25%,#fff9d8,#d7c56b);color:#4a6570;font-size:20px;box-shadow:0 2px 3px #304b4b33}
+.gem-1{background:radial-gradient(circle at 35% 25%,#f1ffff,#84cbd3)}.gem-2{background:radial-gradient(circle at 35% 25%,#fff6d8,#e6a34e)}.gem-3{background:radial-gradient(circle at 35% 25%,#f5ffe9,#8dc48c)}.gem-4{background:radial-gradient(circle at 35% 25%,#fff0f5,#d68eb0)}.gem-5{background:radial-gradient(circle at 35% 25%,#f4f4ff,#9c9bd0)}.gem-6{background:radial-gradient(circle at 35% 25%,#fff5e7,#cf9272)}.gem-7{background:radial-gradient(circle at 35% 25%,#f1fbff,#82b5d4)}
+.regional-badge-item strong{font-size:10px;color:#315366}.regional-badge-item small{font:900 7px ui-monospace,monospace;color:#8a8878;letter-spacing:.5px}
+
 </style></head>
 <body>
 <div class="starter-overlay" id="trainerOverlay" role="dialog" aria-modal="true" aria-labelledby="trainerTitle">
@@ -1034,14 +1092,14 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
  <div class="dex-device-shell">
   <div class="dex-device-half dex-device-left">
    <div class="dex-hardware-top"><span class="dex-lens"></span><span class="dex-led red"></span><span class="dex-led yellow"></span><span class="dex-led green"></span></div>
-   <div class="dex-left-screen"><div class="dex-brand">NATIONAL<br>POKÉDEX</div><img id="dexDeviceArt" src="" alt="Selected Pokémon artwork"><span class="dex-device-number" id="dexDeviceNumber">NO. ----</span></div>
-   <div class="dex-hardware-controls"><span class="dex-control-dot"></span><span class="dex-control-line"></span><span class="dex-control-pad">✚</span><span class="dex-control-square"></span></div>
+   <div class="dex-left-screen"><div class="dex-brand" id="dexDeviceName">POKÉMON SCANNER</div><div class="dex-scan-beam" id="dexScanBeam"></div><div class="dex-scan-status" id="dexScanStatus">READY TO SCAN</div><img id="dexDeviceArt" src="" alt="Selected Pokémon artwork"><span class="dex-device-number" id="dexDeviceNumber">NO. ----</span></div>
+   <div class="dex-hardware-controls"><button class="dex-control-dot" id="dexScanButton" type="button" title="Scan Pokémon" aria-label="Scan Pokémon"></button><span class="dex-control-line"></span><button class="dex-control-pad" id="dexPrevButton" type="button" title="Previous Pokémon" aria-label="Previous Pokémon">◀</button><button class="dex-control-square" id="dexNextButton" type="button" title="Next Pokémon" aria-label="Next Pokémon">▶</button></div>
   </div>
   <div class="dex-hinge"><i></i><i></i><i></i></div>
   <div class="dex-device-half dex-device-right">
    <div class="dex-right-top"><span>POKÉDEX DATABASE</span><button class="btn outline tiny" id="closeDexDetail">✕ CLOSE</button></div>
    <div class="dex-right-screen" id="dexDetailContent"><div class="empty">Scanning Pokédex database…</div></div>
-   <div class="dex-keypad" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="dex-keypad" aria-label="Pokédex controls"><button type="button" data-dex-action="summary">INFO</button><button type="button" data-dex-action="stats">STATS</button><button type="button" data-dex-action="evolution">FAMILY</button><button type="button" data-dex-action="abilities">SKILLS</button><button type="button" data-dex-action="habitat">FIELD</button><button type="button" data-dex-action="summary">SCAN</button><button type="button" data-dex-action="stats">DATA</button><button type="button" data-dex-action="evolution">EVOLVE</button><button type="button" data-dex-action="moves">MOVES</button><button type="button" data-dex-action="habitat">INFO+</button></div>
   </div>
  </div>
 </div>
@@ -1167,7 +1225,24 @@ function initSubjects(){
  select.value=[...select.options].some(o=>o.value===previous)?previous:'Mathematics';
 }
 initSubjects();
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}function setDuration(m){if(running)return toast('Pause your training first ♡');duration=m;remaining=m*60;updateTimerProgress();document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',Number(b.dataset.min)===m));$('timerHint').textContent=m+' minutes. You can do this, trainer!'}function calcStreak(sessions){const dates=new Set(sessions.map(s=>new Date(s.date).toDateString()));let d=new Date();if(!dates.has(d.toDateString()))d.setDate(d.getDate()-1);let n=0;while(dates.has(d.toDateString())&&n<366){n++;d.setDate(d.getDate()-1)}return n}function render(){const trainerLabel=$('trainerIdentityName');if(trainerLabel)trainerLabel.textContent=data.trainerName||'Choose trainer';const peek=document.querySelector('.partner-peek'),peekName=document.querySelector('.partner-peek-name');const today=new Date().toDateString(),sessions=data.sessions;$('todayCount').textContent=sessions.filter(s=>new Date(s.date).toDateString()===today).length;$('streak').textContent=calcStreak(sessions)+' 🔥';$('xp').textContent=data.xp;$('totalXp').textContent=data.xp;const partnerXP=Number((data.pokemonXP||{})[String(data.companion)]||0),level=Math.floor(partnerXP/100)+1,into=partnerXP%100;$('level').textContent=level;$('xp').textContent=partnerXP;$('xpFill').style.width=into+'%';$('xpHint').textContent=(100-into)+' Pokémon XP to level '+(level+1);const partnerNote=$('partnerLevelNote');if(partnerNote)partnerNote.textContent='Level '+level+' · '+partnerXP+' Pokémon XP · trainer XP is tracked separately';$('monName').textContent=data.companionName+' ♡';$('monImage').src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+data.companion+'.png';$('monImage').alt=data.companionName;if(peek)peek.src=$('monImage').src;if(peekName)peekName.textContent=$('monName').textContent;if(document.querySelectorAll('.partner-name').length)document.querySelectorAll('.partner-name').forEach(el=>el.textContent=data.companionName);if(document.querySelectorAll('.partner-art').length)document.querySelectorAll('.partner-art').forEach(el=>{if(el.tagName==='IMG'){el.src=ART(data.companion);el.alt=data.companionName}else el.textContent=data.companionName});$('history').innerHTML='';if(!sessions.length){$('history').innerHTML='<div class="empty">Your first adventure is waiting 🌷</div>'}else sessions.slice(0,12).forEach(s=>{const row=document.createElement('div');row.className='session';const left=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small'),right=document.createElement('div');strong.textContent=s.subject;small.textContent=new Date(s.date).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});left.append(strong,small);right.className='duration';right.textContent=s.minutes+' min · +'+s.xp+' XP';row.append(left,right);$('history').append(row)});const totalMinutes=sessions.reduce((n,x)=>n+(Number(x.minutes)||0),0),inv=data.ballInventory||{},subjectCounts={};sessions.forEach(s=>{const k=String(s.subject||'Study');subjectCounts[k]=(subjectCounts[k]||0)+1});const longest=Math.max(0,...sessions.map(s=>Number(s.minutes)||0));const wins=Number(data.battleWins)||0;const milestones=[
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}function setDuration(m){if(running)return toast('Pause your training first ♡');duration=m;remaining=m*60;updateTimerProgress();document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',Number(b.dataset.min)===m));$('timerHint').textContent=m+' minutes. You can do this, trainer!'}function calcStreak(sessions){const dates=new Set(sessions.map(s=>new Date(s.date).toDateString()));let d=new Date();if(!dates.has(d.toDateString()))d.setDate(d.getDate()-1);let n=0;while(dates.has(d.toDateString())&&n<366){n++;d.setDate(d.getDate()-1)}return n}
+function renderRegionalBadgeCatalogue(){
+ const regions=[
+ ['KANTO','Boulder','Cascade','Thunder','Rainbow','Soul','Marsh','Volcano','Earth'],
+ ['JOHTO','Zephyr','Hive','Plain','Fog','Storm','Mineral','Glacier','Rising'],
+ ['HOENN','Stone','Knuckle','Dynamo','Heat','Balance','Feather','Mind','Rain'],
+ ['SINNOH','Coal','Forest','Cobble','Fen','Relic','Mine','Icicle','Beacon'],
+ ['UNOVA','Trio','Basic','Insect','Bolt','Quake','Jet','Freeze','Legend'],
+ ['KALOS','Bug','Cliff','Rumble','Plant','Voltage','Fairy','Psychic','Iceberg'],
+ ['ALOLA · GRAND TRIALS','Melemele','Akala','Ula’ula','Poni'],
+ ['GALAR','Grass','Water','Fire','Fighting / Ghost','Fairy','Rock / Ice','Dark','Dragon'],
+ ['PALDEA','Bug','Grass','Electric','Water','Normal','Ghost','Psychic','Ice']
+ ];
+ const icons=['◈','◉','⚡','✿','♥','◌','♨','✦'];
+ return '<section class="regional-badge-case"><div class="regional-badge-heading"><span>🏟️ REGIONAL LEAGUE COLLECTION</span><small>Gym badges and island grand-trial insignias</small></div>'+regions.map(([region,...badges])=>'<div class="regional-badge-region"><h4>'+region+'</h4><div class="regional-badge-grid">'+badges.map((name,i)=>'<div class="regional-badge-item" title="'+name+' Badge · Win the regional Gym challenge to earn it"><span class="regional-gem gem-'+(i%8)+'">'+icons[i%8]+'</span><strong>'+name+'</strong><small>NOT EARNED</small></div>').join('')+'</div></div>').join('')+'</section>';
+}
+
+function render(){const trainerLabel=$('trainerIdentityName');if(trainerLabel)trainerLabel.textContent=data.trainerName||'Choose trainer';const peek=document.querySelector('.partner-peek'),peekName=document.querySelector('.partner-peek-name');const today=new Date().toDateString(),sessions=data.sessions;$('todayCount').textContent=sessions.filter(s=>new Date(s.date).toDateString()===today).length;$('streak').textContent=calcStreak(sessions)+' 🔥';$('xp').textContent=data.xp;$('totalXp').textContent=data.xp;const partnerXP=Number((data.pokemonXP||{})[String(data.companion)]||0),level=Math.floor(partnerXP/100)+1,into=partnerXP%100;$('level').textContent=level;$('xp').textContent=partnerXP;$('xpFill').style.width=into+'%';$('xpHint').textContent=(100-into)+' Pokémon XP to level '+(level+1);const partnerNote=$('partnerLevelNote');if(partnerNote)partnerNote.textContent='Level '+level+' · '+partnerXP+' Pokémon XP · trainer XP is tracked separately';$('monName').textContent=data.companionName+' ♡';$('monImage').src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+data.companion+'.png';$('monImage').alt=data.companionName;if(peek)peek.src=$('monImage').src;if(peekName)peekName.textContent=$('monName').textContent;if(document.querySelectorAll('.partner-name').length)document.querySelectorAll('.partner-name').forEach(el=>el.textContent=data.companionName);if(document.querySelectorAll('.partner-art').length)document.querySelectorAll('.partner-art').forEach(el=>{if(el.tagName==='IMG'){el.src=ART(data.companion);el.alt=data.companionName}else el.textContent=data.companionName});$('history').innerHTML='';if(!sessions.length){$('history').innerHTML='<div class="empty">Your first adventure is waiting 🌷</div>'}else sessions.slice(0,12).forEach(s=>{const row=document.createElement('div');row.className='session';const left=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small'),right=document.createElement('div');strong.textContent=s.subject;small.textContent=new Date(s.date).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});left.append(strong,small);right.className='duration';right.textContent=s.minutes+' min · +'+s.xp+' XP';row.append(left,right);$('history').append(row)});const totalMinutes=sessions.reduce((n,x)=>n+(Number(x.minutes)||0),0),inv=data.ballInventory||{},subjectCounts={};sessions.forEach(s=>{const k=String(s.subject||'Study');subjectCounts[k]=(subjectCounts[k]||0)+1});const longest=Math.max(0,...sessions.map(s=>Number(s.minutes)||0));const wins=Number(data.battleWins)||0;const milestones=[
  ['🌱','First Steps','Complete your first study session',sessions.length>=1,'study'],
  ['⭐','Five Sessions','Complete 5 study sessions',sessions.length>=5,'study'],
  ['📚','Scholar in Training','Complete 20 study sessions',sessions.length>=20,'study'],
@@ -1188,7 +1263,7 @@ function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');
  ['⚔️','First Victory','Win your first trainer battle',wins>=1,'battle'],
  ['🥇','Battle Ace','Win 5 trainer battles',wins>=5,'battle'],
  ['👑','League Champion','Win 20 trainer battles',wins>=20,'battle']
-];$('badges').innerHTML=milestones.map(([emoji,name,desc,earned,group])=>'<div class="badge-card '+(earned?'earned':'locked')+'" title="'+desc+'"><span class="badge-medal">'+(earned?emoji:'🔒')+'</span><span class="badge-copy"><strong>'+name+'</strong><small>'+desc+'</small></span><span class="badge-state">'+(earned?'EARNED':'LOCKED')+'</span></div>').join('')}let timerDisplayMode='remaining';
+];$('badges').innerHTML=milestones.map(([emoji,name,desc,earned,group])=>'<div class="badge-card '+(earned?'earned':'locked')+'" title="'+desc+'"><span class="badge-medal">'+(earned?emoji:'🔒')+'</span><span class="badge-copy"><strong>'+name+'</strong><small>'+desc+'</small></span><span class="badge-state">'+(earned?'EARNED':'LOCKED')+'</span></div>').join('')+renderRegionalBadgeCatalogue()}let timerDisplayMode='remaining';
 function updateTimerProgress(){
  const total=Math.max(1,duration*60),left=Math.max(0,Math.min(total,remaining)),elapsed=total-left,pct=Math.round(elapsed/total*100);
  $('progress').style.width=pct+'%';
@@ -1565,11 +1640,18 @@ $('importFile').addEventListener('change',async e=>{
  }catch(err){toast(err.message||'Could not read that backup file.')}finally{e.target.value=''}
 });
 
+let currentDexSpecies=null;
 async function openDexDetail(species){
+ currentDexSpecies=species;
  const overlay=$('dexDetail'),content=$('dexDetailContent');
  overlay.classList.remove('open');
  void overlay.offsetWidth;
- overlay.classList.add('open');content.innerHTML='<div class="empty">Scanning Pokédex database…</div>';
+ overlay.classList.add('open');content.innerHTML='<div class="dex-scan-loading"><span class="dex-loading-orbit"></span><strong>SCANNING SPECIES DATA</strong><small>Identifying Pokémon · loading field records</small></div>';
+ $('dexDeviceName').textContent=species.name.toUpperCase();
+ $('dexDeviceNumber').textContent='NO. '+String(species.id).padStart(4,'0');
+ $('dexScanStatus').textContent='SCANNING…';
+ $('dexDetail').classList.add('scanning');
+ $('dexDeviceArt').style.opacity='.15';
  playDexSound();
  try{
   const [spRes,pokeRes]=await Promise.all([
@@ -1588,19 +1670,35 @@ async function openDexDetail(species){
   const evol=sp.evolution_chain?.url;
   let evolution='Evolution data unavailable.';
   if(evol){try{const er=await fetch(evol);const ej=await er.json();const names=[];function walk(n){names.push(n.species.name);n.evolves_to.forEach(walk)}walk(ej.chain);evolution=names.join(' → ')}catch{}}
-  $('dexDeviceArt').src=ART(species.id);$('dexDeviceArt').alt=species.name;$('dexDeviceNumber').textContent='NO. '+String(species.id).padStart(4,'0');
+  $('dexDeviceArt').src=ART(species.id);$('dexDeviceArt').alt=species.name;$('dexDeviceNumber').textContent='NO. '+String(species.id).padStart(4,'0');$('dexDeviceName').textContent=species.name.toUpperCase();$('dexScanStatus').textContent='SCAN COMPLETE';$('dexDeviceArt').style.opacity='1';$('dexDetail').classList.remove('scanning');
   content.innerHTML='<div class="dex-detail-main"><img src="'+ART(species.id)+'" alt="'+species.name+'"><div><div class="eyebrow">NO. '+String(species.id).padStart(4,'0')+' · '+(caught?'CAUGHT':seen?'SEEN':'UNDISCOVERED')+'</div><h1 id="dexDetailName" style="font-size:30px;text-transform:capitalize;color:#234e68;margin:6px 0">'+species.name+'</h1>'+types+'<p style="line-height:1.55;color:#456477">'+desc+'</p></div></div>'+
-  '<div class="dex-detail-section"><b>BASE STATS</b>'+stats+'</div>'+
-  '<div class="dex-detail-section"><b>FIELD DATA</b><p>Height: '+(pk.height/10)+' m · Weight: '+(pk.weight/10)+' kg<br>Abilities: '+abilities+'<br>Habitat: '+habitat+'</p></div>'+
-  '<div class="dex-detail-section"><b>EVOLUTION FAMILY</b><p style="text-transform:capitalize">'+evolution+'</p></div>'+
-  '<div class="dex-detail-section"><b>BATTLE PROFILE</b><p>Battle role: '+(pk.stats.find(x=>x.stat.name==='attack')?.base_stat>=100?'Physical attacker':pk.stats.find(x=>x.stat.name==='defense')?.base_stat>=100?'Defensive specialist':'Balanced battler')+'<br>Move set preview: '+pk.moves.slice(0,4).map(x=>x.move.name.replace(/-/g,' ')).join(', ')+'</p></div>';
- }catch(err){content.innerHTML='<div class="empty">'+err.message+'</div>'}
+  '<div class="dex-detail-section" id="dexDetailStats"><b>BASE STATS</b>'+stats+'</div>'+
+  '<div class="dex-detail-section" id="dexField"><b>FIELD DATA</b><p>Height: '+(pk.height/10)+' m · Weight: '+(pk.weight/10)+' kg<br>Abilities: '+abilities+'<br>Habitat: '+habitat+'</p></div>'+
+  '<div class="dex-detail-section" id="dexEvolution"><b>EVOLUTION FAMILY</b><p style="text-transform:capitalize">'+evolution+'</p></div>'+
+  '<div class="dex-detail-section" id="dexBattleProfile"><b>BATTLE PROFILE</b><p>Battle role: '+(pk.stats.find(x=>x.stat.name==='attack')?.base_stat>=100?'Physical attacker':pk.stats.find(x=>x.stat.name==='defense')?.base_stat>=100?'Defensive specialist':'Balanced battler')+'<br>Move set preview: '+pk.moves.slice(0,4).map(x=>x.move.name.replace(/-/g,' ')).join(', ')+'</p></div>';
+ }catch(err){$('dexScanStatus').textContent='SCAN FAILED';$('dexDetail').classList.remove('scanning');$('dexDeviceArt').style.opacity='1';content.innerHTML='<div class="dex-scan-error"><strong>Could not complete scan.</strong><p>'+err.message+'</p><button class="btn outline tiny" id="retryDexScan">RETRY SCAN</button></div>';$('retryDexScan')?.addEventListener('click',()=>openDexDetail(species))}
 }
 function playDexSound(){
  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C();[660,880,1175].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,c.currentTime+i*.09);g.gain.exponentialRampToValueAtTime(.035,c.currentTime+i*.09+.015);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+i*.09+.11);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*.09);o.stop(c.currentTime+i*.09+.12)});setTimeout(()=>c.close(),650)}catch{}
 }
 $('previewEncounterDex').addEventListener('click',()=>{const p=data.pendingEncounter;if(!p)return;openDexDetail({id:p.id,name:p.name,region:p.region});});
 $('closeDexDetail').addEventListener('click',()=>$('dexDetail').classList.remove('open'));
+function moveDexSelection(step){
+ if(!currentDexSpecies||!nationalDex.length)return;
+ const idx=nationalDex.findIndex(x=>Number(x.id)===Number(currentDexSpecies.id));
+ const next=nationalDex[(idx+step+nationalDex.length)%nationalDex.length];
+ openDexDetail(next);
+}
+$('dexPrevButton').addEventListener('click',()=>moveDexSelection(-1));
+$('dexNextButton').addEventListener('click',()=>moveDexSelection(1));
+$('dexScanButton').addEventListener('click',()=>{if(currentDexSpecies)openDexDetail(currentDexSpecies)});
+document.querySelectorAll('.dex-keypad button[data-dex-action]').forEach(btn=>btn.addEventListener('click',()=>{
+ const section=btn.dataset.dexAction;
+ const target=section==='evolution'?'dexEvolution':section==='habitat'||section==='abilities'?'dexField':section==='stats'?'dexDetailStats':section==='moves'?'dexBattleProfile':'dexDetailContent';
+ const el=document.getElementById(target);
+ if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('dex-target-flash');void el.offsetWidth;el.classList.add('dex-target-flash')}
+ else toast('That Pokédex record is still loading.');
+}));
 $('dexDetail').addEventListener('click',e=>{if(e.target===$('dexDetail'))$('dexDetail').classList.remove('open')});
 
 $('openDex').addEventListener('click',openDex);
@@ -1760,6 +1858,10 @@ function battleAttack(move){
  const damage=Math.max(3,Math.round((move.power/5+p.level*.75)*mult*stab*(.85+Math.random()*.3)));
  r.hp=Math.max(0,r.hp-damage);
  $('battleMessage').textContent=p.name+' used '+move.name+'! '+(mult>1?'Super effective! ':mult<1?'Not very effective… ':'')+'-'+damage+' HP.';
+ const playerSide=document.querySelector('.player-side'),rivalSide=document.querySelector('.rival-side');
+ playerSide?.classList.remove('move-cast');rivalSide?.classList.remove('move-hit');void document.body.offsetWidth;
+ playerSide?.classList.add('move-cast');rivalSide?.classList.add('move-hit');
+ const impact=document.createElement('span');impact.className='battle-impact';impact.textContent=mult>1?'SUPER EFFECTIVE!':'-'+damage; rivalSide?.append(impact);setTimeout(()=>impact.remove(),850);
  renderBattleTurn();
  if(r.hp<=0){
   $('battleMessage').textContent=r.name+' fainted!';
