@@ -2705,6 +2705,36 @@ render();renderTrainerHud();$('clock').textContent=fmt(remaining);const welcomed
 })();
 </script>
 
+
+<style id="v38-contracted-pikachu-spacing">
+/* Contracted timer only: keep Pikachu in its own left-side zone.
+   Fullscreen layout is deliberately untouched. */
+@media (min-width: 761px) {
+ #view-timer .timer-card:not(:fullscreen):not(.timer-focus-fullscreen) #timerPikachuArt {
+  left:2.2%!important;
+  top:auto!important;
+  bottom:3.5%!important;
+  transform:none!important;
+  width:24%!important;
+  height:56%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+ }
+}
+@media (max-width:760px) {
+ #view-timer .timer-card:not(:fullscreen):not(.timer-focus-fullscreen) #timerPikachuArt {
+  left:1.5%!important;
+  top:auto!important;
+  bottom:2%!important;
+  transform:none!important;
+  width:22%!important;
+  height:42%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+ }
+}
+</style>
+
 </body></html>
 
 <style id="pokestudy-polish-v2">
