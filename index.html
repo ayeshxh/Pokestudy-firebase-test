@@ -1236,21 +1236,98 @@ body:before{
 .timer-card.timer-focus-fullscreen .timer,.timer-card:fullscreen .timer{color:#fff2c5!important;text-shadow:0 0 26px #ffe47a99,0 4px 0 #0d354c!important}
 .timer-card.timer-focus-fullscreen .timer-label,.timer-card:fullscreen .timer-label{color:#d3f7ed!important}
 .timer-card.timer-focus-fullscreen .controls,.timer-card:fullscreen .controls{max-width:780px!important}
-.timer-card.timer-focus-fullscreen:after,.timer-card:fullscreen:after{
- content:"";position:absolute;left:-4%;right:-4%;bottom:-3%;height:18%;
- background:linear-gradient(155deg,transparent 0 18%,#5d9c70 18.5% 100%);
- clip-path:polygon(0 48%,12% 16%,23% 43%,39% 0,52% 48%,69% 14%,83% 46%,100% 8%,100% 100%,0 100%);
- opacity:.72;pointer-events:none;
+
+.timer-card.timer-focus-fullscreen,.timer-card:fullscreen{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ min-height:100vh!important;width:100vw!important;max-width:none!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
+ padding:clamp(24px,5vh,64px) 22px!important;gap:8px!important;
+ background:
+  radial-gradient(ellipse at 50% 105%,#f5d77c 0 2%,transparent 2.3%),
+  radial-gradient(circle at 84% 16%,#ffe88a 0 4.5%,#ffe88a55 4.8%,transparent 10%),
+  radial-gradient(ellipse at 18% 22%,#fff8dc 0 5%,transparent 5.3%),
+  radial-gradient(ellipse at 70% 30%,#fff8dc 0 4%,transparent 4.3%),
+  linear-gradient(180deg,#77cbe5 0%,#b8e9ed 48%,#dff1c5 49%,#9bce82 100%)!important;
+ color:#17445d!important;border:0!important;border-radius:0!important;box-shadow:none!important;
 }
+.timer-card.timer-focus-fullscreen:before,.timer-card:fullscreen:before{
+ content:"";position:absolute;z-index:-1;left:-5%;right:-5%;bottom:-4%;height:38%;
+ background:
+  radial-gradient(ellipse at 20% 100%,#4d9d69 0 40%,transparent 40.5%),
+  radial-gradient(ellipse at 76% 100%,#67ae69 0 45%,transparent 45.5%),
+  linear-gradient(180deg,transparent 0 28%,#6fb36c 29% 100%);
+ pointer-events:none;
+}
+.timer-card.timer-focus-fullscreen:after,.timer-card:fullscreen:after{
+ content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:17%;
+ background:repeating-linear-gradient(100deg,transparent 0 42px,#d7ef9c66 43px 45px,transparent 46px 78px),linear-gradient(180deg,#7fbd68,#4f9a65);
+ clip-path:polygon(0 28%,8% 15%,16% 34%,25% 8%,36% 31%,48% 13%,58% 34%,70% 10%,82% 29%,92% 8%,100% 25%,100% 100%,0 100%);
+ pointer-events:none;
+}
+.timer-card.timer-focus-fullscreen>* ,.timer-card:fullscreen>*{position:relative;z-index:1}
+.timer-card.timer-focus-fullscreen .timer,.timer-card:fullscreen .timer{
+ color:#fff9d8!important;font-size:clamp(92px,17vw,190px)!important;
+ text-shadow:0 5px 0 #286078,0 0 28px #fff2a8!important;letter-spacing:-.055em!important;
+}
+.timer-card.timer-focus-fullscreen .timer-label,.timer-card:fullscreen .timer-label{color:#174e61!important;font-weight:900}
+.timer-card.timer-focus-fullscreen .timer-view-toggle,.timer-card:fullscreen .timer-view-toggle{margin:0 0 8px!important}
+.timer-card.timer-focus-fullscreen .controls,.timer-card:fullscreen .controls{
+ display:flex!important;flex-wrap:wrap!important;gap:10px!important;max-width:560px!important;margin:16px auto 8px!important;
+}
+.timer-card.timer-focus-fullscreen .controls>* ,.timer-card:fullscreen .controls>*{width:auto!important;min-width:116px!important;min-height:42px!important}
+.timer-card.timer-focus-fullscreen .timer-options,.timer-card:fullscreen .timer-options{max-width:540px!important;margin:8px auto!important}
+.timer-card.timer-focus-fullscreen .companion,.timer-card:fullscreen .companion{background:#fff9dfdd!important;border:2px solid #fff!important;box-shadow:0 8px 24px #17445d22!important}
+.timer-card.timer-focus-fullscreen .hint,.timer-card:fullscreen .hint{color:#356678!important}
+
 @media(max-width:700px){
  .controls{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
  .controls>#start{grid-column:1}.controls>#reset{grid-column:2}.controls>#finish{grid-column:1}
- .controls>.break-setting{grid-column:2;grid-row:2}.controls>#startBreak{grid-column:1;grid-row:3}.controls>#fullscreenTimer{grid-column:2;grid-row:3}
+ .controls>.break-setting{grid-column:auto;grid-row:auto}.controls>#startBreak{grid-column:auto;grid-row:auto}.controls>#fullscreenTimer{grid-column:auto;grid-row:auto}
  .timer-options{flex-direction:column!important;align-items:stretch!important}
  .regional-badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .regional-badge-item{min-height:132px!important}
  .regional-gem{width:72px!important;height:70px!important}
 }
+
+
+/* Calm focus mode + evolution controls */
+.evolution-status{font-size:11px;line-height:1.4;color:#587a70;margin-top:6px}
+.evolve-btn{margin-top:8px;padding:8px 12px!important;background:linear-gradient(135deg,#ffe88a,#f5b85f)!important;color:#284d60!important;border:1px solid #d6a33b!important;box-shadow:0 3px 0 #b88631!important;font-size:11px!important}
+.evolve-btn[hidden]{display:none!important}
+@media(max-width:700px){
+ .timer-card.timer-focus-fullscreen,.timer-card:fullscreen{padding:22px 12px!important}
+ .timer-card.timer-focus-fullscreen .timer,.timer-card:fullscreen .timer{font-size:clamp(76px,19vw,140px)!important}
+ .timer-card.timer-focus-fullscreen .controls,.timer-card:fullscreen .controls{max-width:360px!important}
+}
+
+/* Cinematic Pokémon evolution chamber */
+.evo-cinema{position:fixed;inset:0;z-index:99999;display:none;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#244d79 0%,#122b50 48%,#07172f 100%);color:#fff8d9;font-family:inherit}
+.evo-cinema.active{display:grid;animation:evoFade .45s ease both}
+.evo-cinema:before,.evo-cinema:after{content:"";position:absolute;inset:-20%;pointer-events:none}
+.evo-cinema:before{background:repeating-conic-gradient(from 0deg at 50% 50%,#4de4ff10 0deg 2deg,transparent 2deg 15deg);animation:evoSpin 22s linear infinite}
+.evo-cinema:after{background:radial-gradient(circle at 50% 50%,transparent 0 18%,#5ceaff12 18.2% 18.5%,transparent 18.8% 29%,#ffdf6b18 29.2% 29.5%,transparent 29.8% 42%,#ff5b7614 42.2% 42.5%,transparent 42.8%);animation:evoPulse 2.5s ease-in-out infinite}
+.evo-cinema-inner{position:relative;z-index:2;width:min(760px,92vw);min-height:min(700px,90vh);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 20px}
+.evo-kicker{font:900 11px ui-monospace,monospace;letter-spacing:3px;color:#9deeff;text-transform:uppercase}
+.evo-title{font-size:clamp(24px,5vw,42px);font-weight:1000;letter-spacing:2px;margin:12px 0 4px;text-shadow:0 0 22px #55dfff88}
+.evo-stage{position:relative;width:min(420px,78vw);height:min(390px,48vh);display:grid;place-items:center;margin:12px 0}
+.evo-ring{position:absolute;width:85%;aspect-ratio:1;border:2px solid #78eaff99;border-radius:50%;box-shadow:0 0 24px #42dfff66,inset 0 0 25px #42dfff33;animation:evoSpin 8s linear infinite}
+.evo-ring.r2{width:68%;border-color:#ffe27b99;border-style:dashed;animation-direction:reverse;animation-duration:5s}
+.evo-ring.r3{width:102%;border-color:#ff779577;border-width:1px;animation-duration:14s}
+.evo-pokemon{position:relative;z-index:3;width:58%;max-height:88%;object-fit:contain;filter:drop-shadow(0 0 22px #fff8b8aa);animation:evoFloat 2s ease-in-out infinite}
+.evo-pokemon.silver{filter:grayscale(1) brightness(2.4) contrast(.7) drop-shadow(0 0 35px #eafaff);animation:evoFloat 1.2s ease-in-out infinite,evoFlash 1.1s ease-in-out infinite alternate}
+.evo-pokemon.reveal{animation:evoReveal 1.1s cubic-bezier(.2,.8,.2,1) both}
+.evo-status{font-size:15px;font-weight:850;letter-spacing:1px;min-height:26px;color:#e5faff;text-shadow:0 0 12px #69dfff}
+.evo-sub{font-size:12px;color:#b9dce9;margin-top:7px}
+.evo-progress{width:min(300px,75vw);height:7px;border-radius:99px;background:#ffffff25;overflow:hidden;margin:18px auto 0;border:1px solid #9deeff55}
+.evo-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#52dfff,#fff1a0,#ff7198);box-shadow:0 0 14px #7beaff;transition:width .2s linear}
+.evo-close{position:absolute;right:20px;top:20px;border:1px solid #a7eaff88;background:#0b2448cc;color:#fff;border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer;display:none}
+.evo-close.show{display:block}
+.evo-spark{position:absolute;width:8px;height:8px;background:#fff6b0;border-radius:50%;box-shadow:0 0 14px 5px #72eaff;animation:evoSpark 2.4s ease-in-out infinite}
+.evo-spark:nth-child(1){left:13%;top:22%}.evo-spark:nth-child(2){right:14%;top:27%;animation-delay:.5s}.evo-spark:nth-child(3){left:20%;bottom:18%;animation-delay:1s}.evo-spark:nth-child(4){right:19%;bottom:20%;animation-delay:1.5s}
+.evo-confetti{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,#ffe783 2px,transparent 3px),radial-gradient(circle,#71eaff 2px,transparent 3px),radial-gradient(circle,#ff7b9b 2px,transparent 3px);background-size:91px 103px,127px 139px,157px 121px;animation:evoConfetti 5s linear infinite;opacity:0}
+.evo-cinema.done .evo-confetti{opacity:.8}
+@keyframes evoFade{from{opacity:0}to{opacity:1}}@keyframes evoSpin{to{transform:rotate(360deg)}}@keyframes evoPulse{50%{transform:scale(1.08);opacity:.55}}@keyframes evoFloat{50%{transform:translateY(-12px) scale(1.035)}}@keyframes evoFlash{to{opacity:.65;transform:scale(1.08)}}@keyframes evoReveal{0%{opacity:0;transform:scale(.25) rotate(-12deg);filter:brightness(4) drop-shadow(0 0 55px white)}65%{opacity:1;transform:scale(1.12) rotate(4deg)}100%{transform:scale(1);filter:drop-shadow(0 0 25px #ffe88b)}}@keyframes evoSpark{50%{transform:scale(2.2);opacity:.35}}@keyframes evoConfetti{to{background-position:0 500px,80px 600px,-40px 450px}}
+@media(prefers-reduced-motion:reduce){.evo-cinema *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
 </style></head>
 <body>
@@ -1349,7 +1426,7 @@ body:before{
  <button type="button" class="btn soft tiny" id="showRemaining" aria-pressed="true">Time left</button>
  <button type="button" class="btn outline tiny" id="showElapsed" aria-pressed="false">Time elapsed</button>
 </div><div class="controls"><button class="btn primary" id="start">START TRAINING</button><button class="btn soft" id="reset">RESET</button><button class="btn finish" id="finish">FINISH SESSION</button><label class="break-setting" for="breakMinutes">BREAK <input id="breakMinutes" type="number" min="1" max="60" value="5" aria-label="Break duration in minutes"> MIN</label><button class="btn soft" id="startBreak" type="button">☕ START BREAK</button><button class="btn outline" id="fullscreenTimer" type="button" aria-pressed="false">EXPAND TIMER</button></div><div class="timer-options"><label class="strict-toggle"><input type="checkbox" id="strictMode"> <span><strong>Strict Mode</strong><small>Lock this session until the timer reaches zero.</small></span></label><span class="battle-credit" id="battleCreditDisplay">⚔ 0 battle credits · 45 focused minutes each</span></div><p class="hint" id="timerHint">Choose a subject, pick a duration, and earn some XP.</p><div class="partner-cheer" id="partnerCheer" aria-live="polite" hidden></div>
-<div class="companion"><img class="mon-img" id="monImage" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="Eevee"/><div style="flex:1;min-width:0"><div class="hint">YOUR STUDY PARTNER</div><div class="companion-name" id="monName">Eevee ♡</div><div class="partner-level-note" id="partnerLevelNote">Your active partner earns Pokémon XP from study sessions.</div><div class="hint"><span id="xp">0</span> XP · Level <span id="level">1</span></div><div class="xpbar"><div class="xpfill" id="xpFill"></div></div><div class="hint" id="xpHint">Complete a session to earn XP!</div></div></div>
+<div class="companion"><img class="mon-img" id="monImage" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="Eevee"/><div style="flex:1;min-width:0"><div class="hint">YOUR STUDY PARTNER</div><div class="companion-name" id="monName">Eevee ♡</div><div class="partner-level-note" id="partnerLevelNote">Your active partner earns Pokémon XP from study sessions.</div><div class="hint"><span id="xp">0</span> XP · Level <span id="level">1</span></div><div class="xpbar"><div class="xpfill" id="xpFill"></div></div><div class="hint" id="xpHint">Complete a session to earn XP!</div><div class="evolution-status" id="evolutionStatus">Your Pokémon grows with every focused session.</div><button class="btn evolve-btn" id="evolvePartner" type="button" hidden>✨ EVOLVE POKÉMON</button></div></div>
 <button class="btn outline tiny starter-change" id="changeStarter">BROWSE PARTNERS</button>
 </div>
 <div class="stats"><div class="stat"><div class="num" id="todayCount">0</div><small>✿ sessions today</small></div><div class="stat"><div class="num" id="streak">0 🔥</div><small>day streak</small></div><div class="stat"><div class="num" id="totalXp">0</div><small>⭐ total XP</small></div></div>
@@ -1447,7 +1524,7 @@ const POKEMON=[
 {id:25,name:'Pikachu',region:'Favorites',type:'Electric'},{id:133,name:'Eevee',region:'Favorites',type:'Normal'},{id:39,name:'Jigglypuff',region:'Favorites',type:'Fairy'},
 {id:37,name:'Vulpix',region:'Favorites',type:'Fire'},{id:175,name:'Togepi',region:'Favorites',type:'Fairy'},{id:447,name:'Riolu',region:'Favorites',type:'Fighting'},{id:403,name:'Shinx',region:'Favorites',type:'Electric'},{id:744,name:'Rockruff',region:'Favorites',type:'Rock'},{id:921,name:'Pawmi',region:'Favorites',type:'Electric'}
 ];const ART=id=>'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+id+'.png';let activeRegion='All';
-let data=load(),duration=25,remaining=1500,endAt=null,interval=null,running=false,audio=null;function load(){try{return JSON.parse(localStorage.getItem(KEY))||{sessions:[],subjects:[],xp:0,companion:'133',companionName:'Eevee',starterChosen:false,trainerId:'ash',trainerName:'Ash',trainerChosen:false,balls:5,ballInventory:{poke:5,great:0,ultra:0,master:0},selectedBall:'poke',caught:[],seen:[],pendingEncounter:null}}catch{return{sessions:[],subjects:[],xp:0,companion:'133',companionName:'Eevee',starterChosen:false,trainerId:'ash',trainerName:'Ash',trainerChosen:false,balls:5,ballInventory:{poke:5,great:0,ultra:0,master:0},selectedBall:'poke',caught:[],seen:[],pendingEncounter:null}}}data.sessions??=[];data.xp??=0;data.pokemonXP??={};if(!Number.isFinite(Number(data.battleCredits))||data.battleCredits===undefined){const oldFocus=data.sessions.reduce((n,x)=>n+(Number(x.minutes)||0),0);data.battleCredits=Math.floor(oldFocus/45);data.battleMinuteRemainder=oldFocus%45}else{data.battleCredits=Number(data.battleCredits)||0;data.battleMinuteRemainder=Number(data.battleMinuteRemainder)||0;}data.companion??='133';data.companionName??='Eevee';const selectedSpecies=POKEMON.find(p=>String(p.id)===String(data.companion));if(selectedSpecies)data.companionName=selectedSpecies.name;data.starterChosen??=false;data.trainerId??='ash';data.trainerName??='Ash';data.trainerChosen??=false;data.balls??=5;data.ballInventory??={poke:data.balls,great:0,ultra:0,master:0};data.ballInventory.poke??=data.balls;data.ballInventory.great??=0;data.ballInventory.ultra??=0;data.ballInventory.master??=0;data.selectedBall??='poke';data.caught??=[];data.seen??=[];if(data.companion){const starterId=Number(data.companion);data.caught=Array.from(new Set([...data.caught,starterId]));data.seen=Array.from(new Set([...data.seen,starterId]));}data.pendingEncounter??=null;function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+let data=load(),duration=25,remaining=1500,endAt=null,interval=null,running=false,audio=null;function load(){try{return JSON.parse(localStorage.getItem(KEY))||{sessions:[],subjects:[],xp:0,companion:'133',companionName:'Eevee',starterChosen:false,trainerId:'ash',trainerName:'Ash',trainerChosen:false,balls:5,ballInventory:{poke:5,great:0,ultra:0,master:0},selectedBall:'poke',caught:[],seen:[],pendingEncounter:null}}catch{return{sessions:[],subjects:[],xp:0,companion:'133',companionName:'Eevee',starterChosen:false,trainerId:'ash',trainerName:'Ash',trainerChosen:false,balls:5,ballInventory:{poke:5,great:0,ultra:0,master:0},selectedBall:'poke',caught:[],seen:[],pendingEncounter:null}}}data.sessions??=[];data.xp??=0;data.pokemonXP??={};if(!Number.isFinite(Number(data.battleCredits))||data.battleCredits===undefined){const oldFocus=data.sessions.reduce((n,x)=>n+(Number(x.minutes)||0),0);data.battleCredits=Math.floor(oldFocus/45);data.battleMinuteRemainder=oldFocus%45}else{data.battleCredits=Number(data.battleCredits)||0;data.battleMinuteRemainder=Number(data.battleMinuteRemainder)||0;}data.companion??='133';data.companionName??='Eevee';const selectedSpecies=POKEMON.find(p=>String(p.id)===String(data.companion));if(selectedSpecies)data.companionName=selectedSpecies.name;data.starterChosen??=false;data.trainerId??='ash';data.trainerName??='Ash';data.trainerChosen??=false;data.balls??=5;data.ballInventory??={poke:data.balls,great:0,ultra:0,master:0};data.ballInventory.poke??=data.balls;data.ballInventory.great??=0;data.ballInventory.ultra??=0;data.ballInventory.master??=0;data.selectedBall??='poke';data.caught??=[];data.seen??=[];if(data.companion){const starterId=Number(data.companion);data.caught=Array.from(new Set([...data.caught,starterId]));data.seen=Array.from(new Set([...data.seen,starterId]));}data.pendingEncounter??=null;function save(){localStorage.setItem(KEY,JSON.stringify(data));if(typeof refreshEvolution==='function')refreshEvolution()}
 const DEFAULT_SUBJECTS=['Mathematics', 'Physics', 'Chemistry', 'Biology', 'English', 'History', 'Geography', 'Political Science', 'Economics', 'Computer Science', 'Languages', 'Art & Design', 'Business Studies', 'Psychology', 'JEE Practice', 'NEET Practice', 'Quantum Club', 'Research', 'Other'];
 function initSubjects(){
  const select=$('subject'),previous=select.value||'Mathematics';
@@ -1472,7 +1549,49 @@ function renderRegionalBadgeCatalogue(){
  let index=0;const wins=Number(data.battleWins||0);
  return '<section class="regional-badge-case"><div class="regional-badge-heading"><span>🏆 ANIME LEAGUE BADGE COLLECTION</span><small>'+wins+' battle wins · one victory earns the next badge</small></div><p class="badge-howto">Win trainer battles to earn badges in anime league order. Each victory unlocks the next insignia. Collect a whole region’s set to complete that league.</p>'+regions.map(([region,...badges])=>'<div class="regional-badge-region"><h4>'+region+'</h4><div class="regional-badge-grid">'+badges.map(name=>{index++;const earned=wins>=index,remaining=Math.max(0,index-wins),detail=earned?'Earned after battle victory '+index+'.':'Win '+remaining+' more '+(remaining===1?'battle':'battles')+' to earn this badge.';const art=ANIME_BADGE_ART[name];return '<div class="regional-badge-item '+(earned?'earned':'locked')+'" title="'+name+' · '+detail+'"><span class="regional-gem">'+(art?'<img alt="" src="'+art+'">':'✦')+'</span><strong>'+name+'</strong><small>'+(earned?'✦ EARNED':'WIN '+remaining+' MORE')+'</small><em>'+detail+'</em></div>'}).join('')+'</div></div>').join('')+'</section>';
 }
-function render(){const creditLabel=$('battleCreditDisplay');if(creditLabel)creditLabel.textContent='⚔ '+(Number(data.battleCredits)||0)+' battle '+((Number(data.battleCredits)||0)===1?'credit':'credits')+' · 45 focused minutes each';const trainerLabel=$('trainerIdentityName');if(trainerLabel)trainerLabel.textContent=data.trainerName||'Choose trainer';const peek=document.querySelector('.partner-peek'),peekName=document.querySelector('.partner-peek-name');const today=new Date().toDateString(),sessions=data.sessions;$('todayCount').textContent=sessions.filter(s=>new Date(s.date).toDateString()===today).length;$('streak').textContent=calcStreak(sessions)+' 🔥';$('xp').textContent=data.xp;$('totalXp').textContent=data.xp;const partnerXP=Number((data.pokemonXP||{})[String(data.companion)]||0),level=Math.floor(partnerXP/100)+1,into=partnerXP%100;$('level').textContent=level;$('xp').textContent=partnerXP;$('xpFill').style.width=into+'%';$('xpHint').textContent=(100-into)+' Pokémon XP to level '+(level+1);const partnerNote=$('partnerLevelNote');if(partnerNote)partnerNote.textContent='Level '+level+' · '+partnerXP+' Pokémon XP · trainer XP is tracked separately';$('monName').textContent=data.companionName+' ♡';$('monImage').src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+data.companion+'.png';$('monImage').alt=data.companionName;if(peek)peek.src=$('monImage').src;if(peekName)peekName.textContent=$('monName').textContent;if(document.querySelectorAll('.partner-name').length)document.querySelectorAll('.partner-name').forEach(el=>el.textContent=data.companionName);if(document.querySelectorAll('.partner-art').length)document.querySelectorAll('.partner-art').forEach(el=>{if(el.tagName==='IMG'){el.src=ART(data.companion);el.alt=data.companionName}else el.textContent=data.companionName});$('history').innerHTML='';if(!sessions.length){$('history').innerHTML='<div class="empty">Your first adventure is waiting 🌷</div>'}else sessions.slice(0,12).forEach(s=>{const row=document.createElement('div');row.className='session';const left=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small'),right=document.createElement('div');strong.textContent=s.subject;small.textContent=new Date(s.date).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});left.append(strong,small);right.className='duration';right.textContent=s.minutes+' min · +'+s.xp+' XP';row.append(left,right);$('history').append(row)});const totalMinutes=sessions.reduce((n,x)=>n+(Number(x.minutes)||0),0),inv=data.ballInventory||{},subjectCounts={};sessions.forEach(s=>{const k=String(s.subject||'Study');subjectCounts[k]=(subjectCounts[k]||0)+1});const longest=Math.max(0,...sessions.map(s=>Number(s.minutes)||0));const wins=Number(data.battleWins)||0;const milestones=[
+
+async function refreshEvolution(){
+ const button=$('evolvePartner'),status=$('evolutionStatus');
+ if(!button||!status)return;
+ button.hidden=true;
+ const id=Number(data.companion),xp=Number((data.pokemonXP||{})[String(id)]||0),level=Math.floor(xp/100)+1;
+ status.textContent='Level '+level+' · Keep studying to grow your partner.';
+ try{
+  const speciesRes=await fetch('https://pokeapi.co/api/v2/pokemon-species/'+id);
+  if(!speciesRes.ok)throw new Error('species unavailable');
+  const species=await speciesRes.json();
+  if(!species.evolution_chain?.url){status.textContent='This Pokémon has no further evolution.';return;}
+  const chainRes=await fetch(species.evolution_chain.url);
+  if(!chainRes.ok)throw new Error('evolution unavailable');
+  const chain=await chainRes.json();
+  let current=null;
+  function locate(node){
+   const sid=Number(node.species.url.split('/').filter(Boolean).pop());
+   if(sid===id)current=node;
+   (node.evolves_to||[]).forEach(locate);
+  }
+  locate(chain.chain);
+  if(!current||!current.evolves_to?.length){status.textContent='This Pokémon has reached the end of its evolution line.';return;}
+  const options=current.evolves_to.map(node=>{
+   const sid=Number(node.species.url.split('/').filter(Boolean).pop());
+   const detail=(node.evolution_details||[]).find(d=>d.trigger?.name==='level-up'&&d.min_level&&!d.item&&!d.held_item);
+   return detail?{id:sid,name:node.species.name.replace(/-/g,' '),level:detail.min_level}:null;
+  }).filter(Boolean);
+  if(!options.length){status.textContent='This evolution needs a special item or condition. Check its Pokédex family for details.';return;}
+  const ready=options.filter(o=>level>=o.level);
+  if(ready.length){
+   status.textContent='Evolution ready! Choose when you want your partner to grow.';
+   button.hidden=false;button.textContent=ready.length>1?'✨ CHOOSE EVOLUTION':'✨ EVOLVE INTO '+ready[0].name.toUpperCase();
+   button.dataset.options=JSON.stringify(ready);
+  }else{
+   const next=Math.min(...options.map(o=>o.level));
+   status.textContent='Next evolution at level '+next+' · '+Math.max(0,(next-level)*100-(xp%100))+' Pokémon XP to go.';
+  }
+ }catch{
+  status.textContent='Evolution records load when the Pokédex connection is available.';
+ }
+}
+function render(){const creditLabel=$('battleCreditDisplay');if(creditLabel)creditLabel.textContent='⚔ '+(Number(data.battleCredits)||0)+' battle '+((Number(data.battleCredits)||0)===1?'credit':'credits')+' · every 45 focused minutes today';const trainerLabel=$('trainerIdentityName');if(trainerLabel)trainerLabel.textContent=data.trainerName||'Choose trainer';const peek=document.querySelector('.partner-peek'),peekName=document.querySelector('.partner-peek-name');const today=new Date().toDateString(),sessions=data.sessions;$('todayCount').textContent=sessions.filter(s=>new Date(s.date).toDateString()===today).length;$('streak').textContent=calcStreak(sessions)+' 🔥';$('xp').textContent=data.xp;$('totalXp').textContent=data.xp;const partnerXP=Number((data.pokemonXP||{})[String(data.companion)]||0),level=Math.floor(partnerXP/100)+1,into=partnerXP%100;$('level').textContent=level;$('xp').textContent=partnerXP;$('xpFill').style.width=into+'%';$('xpHint').textContent=(100-into)+' Pokémon XP to level '+(level+1);const partnerNote=$('partnerLevelNote');if(partnerNote)partnerNote.textContent='Level '+level+' · '+partnerXP+' Pokémon XP · trainer XP is tracked separately';$('monName').textContent=data.companionName+' ♡';$('monImage').src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+data.companion+'.png';$('monImage').alt=data.companionName;if(peek)peek.src=$('monImage').src;if(peekName)peekName.textContent=$('monName').textContent;if(document.querySelectorAll('.partner-name').length)document.querySelectorAll('.partner-name').forEach(el=>el.textContent=data.companionName);if(document.querySelectorAll('.partner-art').length)document.querySelectorAll('.partner-art').forEach(el=>{if(el.tagName==='IMG'){el.src=ART(data.companion);el.alt=data.companionName}else el.textContent=data.companionName});$('history').innerHTML='';if(!sessions.length){$('history').innerHTML='<div class="empty">Your first adventure is waiting 🌷</div>'}else sessions.slice(0,12).forEach(s=>{const row=document.createElement('div');row.className='session';const left=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small'),right=document.createElement('div');strong.textContent=s.subject;small.textContent=new Date(s.date).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});left.append(strong,small);right.className='duration';right.textContent=s.minutes+' min · +'+s.xp+' XP';row.append(left,right);$('history').append(row)});const totalMinutes=sessions.reduce((n,x)=>n+(Number(x.minutes)||0),0),inv=data.ballInventory||{},subjectCounts={};sessions.forEach(s=>{const k=String(s.subject||'Study');subjectCounts[k]=(subjectCounts[k]||0)+1});const longest=Math.max(0,...sessions.map(s=>Number(s.minutes)||0));const wins=Number(data.battleWins)||0;const milestones=[
  ['🌱','First Steps','Complete your first study session',sessions.length>=1,'study'],
  ['⭐','Five Sessions','Complete 5 study sessions',sessions.length>=5,'study'],
  ['📚','Scholar in Training','Complete 20 study sessions',sessions.length>=20,'study'],
@@ -1513,6 +1632,8 @@ function tick(){remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));updateT
  data.ballInventory??={poke:data.balls||0,great:0,ultra:0,master:0};
  data.ballInventory.poke=(data.ballInventory.poke||0)+1;data.balls=data.ballInventory.poke;
  const completedCount=data.sessions.length;
+ const battleDay=new Date().toDateString();
+ if(data.battleProgressDate!==battleDay){data.battleMinuteRemainder=0;data.battleProgressDate=battleDay;}
  const battleMinutes=Number(data.battleMinuteRemainder||0)+elapsed;
  const earnedBattles=Math.floor(battleMinutes/45);
  data.battleCredits=(Number(data.battleCredits)||0)+earnedBattles;
@@ -1524,7 +1645,36 @@ function tick(){remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));updateT
  else if(completedCount%3===0)toast('Milestone reward: a Great Ball! 💗');
  save();render();remaining=duration*60;$('clock').textContent=fmt(remaining);$('progress').style.width='0%';if(earnedBattles)toast('You earned '+earnedBattles+' battle '+(earnedBattles===1?'credit':'credits')+'! ⚔');if(elapsed>=25)createEncounter(subject,elapsed);else toast('Pokémon encounters unlock after 25 focused minutes. Your XP is saved!');return true}function reset(){stop();remaining=duration*60;updateTimerProgress();$('status').textContent='READY, TRAINER?';$('timerHint').textContent='Fresh start. No pressure.'}$('start').addEventListener('click',()=>{if(running){if($('strictMode').checked)return toast('Strict Mode is active. The timer must finish before you can stop.');tick();stop();$('status').textContent='PAUSED — TAKE YOUR TIME';$('timerHint').textContent='Ready when you are, trainer.'}else start()});$('reset').addEventListener('click',()=>{if(running&&$('strictMode').checked)return toast('Strict Mode locks Reset until the timer ends.');reset()});$('strictMode').addEventListener('change',e=>{if(running){e.target.checked=!e.target.checked;return toast('Choose Strict Mode before starting your session.')}if(e.target.checked)toast('Strict Mode locks pause, reset and early finish for this session.');});
 $('showRemaining').addEventListener('click',()=>{timerDisplayMode='remaining';updateTimerProgress()});$('showElapsed').addEventListener('click',()=>{timerDisplayMode='elapsed';updateTimerProgress()});
-updateTimerProgress();
+
+$('evolvePartner')?.addEventListener('click',async()=>{
+ const options=JSON.parse($('evolvePartner').dataset.options||'[]');if(!options.length)return;
+ let chosen=options[0];
+ if(options.length>1){const answer=prompt('Choose your evolution:\n'+options.map((o,i)=>(i+1)+'. '+o.name).join('\n')+'\n\nEnter a number:','1');const n=Number(answer);if(!Number.isInteger(n)||n<1||n>options.length)return;chosen=options[n-1];}
+ const oldId=String(data.companion),newId=String(chosen.id),oldName=data.companionName||'Your Pokémon',newName=chosen.name.charAt(0).toUpperCase()+chosen.name.slice(1);
+ await playEvolutionScene(oldId,oldName,newId,newName,()=>{
+  data.pokemonXP??={};data.pokemonXP[newId]=Number(data.pokemonXP[oldId]||0);
+  data.companion=newId;data.companionName=newName;
+  data.caught=Array.from(new Set([...(data.caught||[]),Number(newId)]));data.seen=Array.from(new Set([...(data.seen||[]),Number(newId)]));
+  save();render();refreshEvolution();
+ });
+});
+
+async function playEvolutionScene(oldId,oldName,newId,newName,onEvolved){
+ const overlay=$('evolutionCinema'),img=$('evoCinemaPokemon'),status=$('evoCinemaStatus'),title=$('evoCinemaTitle'),names=$('evoCinemaNames'),bar=$('evoCinemaProgress'),close=$('evolutionClose');
+ if(!overlay)return onEvolved();
+ const art=id=>'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/'+id+'.png';
+ img.className='evo-pokemon';img.src=art(oldId);title.textContent='A new evolution awaits';status.textContent=oldName+' is gathering energy...';names.textContent='';bar.style.width='0%';close.classList.remove('show');overlay.classList.remove('done');overlay.classList.add('active');overlay.setAttribute('aria-hidden','false');
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ try{const preload=new Image();preload.src=art(newId);await Promise.race([new Promise(resolve=>{preload.onload=resolve;preload.onerror=resolve}),wait(1800)]);}catch{}
+ const phases=[['The air is charged with energy...',12,1000],['A brilliant light surrounds '+oldName+'!',28,1100],['Its shape is changing...',48,1100],['The light is getting brighter!',67,1000]];
+ for(const [message,progress,delay] of phases){status.textContent=message;bar.style.width=progress+'%';await wait(delay);}
+ img.classList.add('silver');status.textContent='What will it become...?';bar.style.width='82%';await wait(1300);
+ img.classList.remove('silver');img.src=art(newId);img.alt=newName;img.classList.add('reveal');onEvolved();
+ title.textContent='Congratulations!';status.textContent=oldName+' evolved into '+newName+'!';names.textContent='Your partner has grown stronger. Keep going, Trainer!';bar.style.width='100%';overlay.classList.add('done');close.classList.add('show');
+ await new Promise(resolve=>{close.onclick=()=>resolve();overlay.addEventListener('click',function outside(e){if(e.target===overlay){overlay.removeEventListener('click',outside);resolve();}});});
+ overlay.classList.remove('active','done');overlay.setAttribute('aria-hidden','true');close.classList.remove('show');close.onclick=null;
+}
+updateTimerProgress();refreshEvolution();
 function toggleTimerFullscreen(){
  const card=document.querySelector('#view-timer .timer-card')||document.querySelector('.timer-card');
  if(!card)return;
@@ -2109,7 +2259,7 @@ function battleAttack(move){
 }
 $('startBattle').addEventListener('click',async()=>{
  if(battleState)return;if(!battleTeam.length)return toast('Choose at least one Pokémon for your squad.');
- if((Number(data.battleCredits)||0)<1){$('battleStatus').textContent='Earn a battle credit by studying for 45 focused minutes. Your progress carries over.';return toast('One battle unlocks for every 45 focused minutes.')}
+ if((Number(data.battleCredits)||0)<1){$('battleStatus').textContent='Earn one battle credit for every 45 focused minutes accumulated across your study sessions. Your progress carries over throughout the day.';return toast('One battle unlocks for every 45 focused minutes accumulated across the day.')}
  data.battleCredits=Number(data.battleCredits)-1;save();render();
  $('startBattle').disabled=true;$('battleStatus').textContent='A trainer is approaching…';$('battleArena').classList.remove('battle-finished');$('battleCommandPanel').hidden=false;$('battleResultActions').hidden=true;
  const rivalPick=BATTLE_OPPONENTS[Math.floor(Math.random()*BATTLE_OPPONENTS.length)];
@@ -2176,6 +2326,13 @@ render();renderTrainerHud();$('clock').textContent=fmt(remaining);const welcomed
 #startBreak.active{background:#d8efd9;color:#275b46}
 @media(max-width:720px){.dex-launch-card{grid-template-columns:90px minmax(0,1fr)!important;padding:16px!important}.dex-device{width:88px;height:112px;flex-basis:88px;border-width:5px}.dex-device-screen{width:65px;height:65px;border-width:3px;font-size:8px}.dex-launch-card>button{grid-column:1/-1;justify-self:start}.regional-badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.battle-format-row{align-items:flex-start}.help-menu-trigger{right:10px;bottom:10px}}
 </style>
+
+<div class="evo-cinema" id="evolutionCinema" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Pokémon evolution">
+ <button class="evo-close" id="evolutionClose" type="button" aria-label="Close evolution scene">×</button><div class="evo-confetti"></div>
+ <div class="evo-cinema-inner"><div class="evo-kicker">PokéStudy · Evolution sequence</div><div class="evo-title" id="evoCinemaTitle">Something is happening!</div>
+  <div class="evo-stage"><i class="evo-ring"></i><i class="evo-ring r2"></i><i class="evo-ring r3"></i><i class="evo-spark"></i><i class="evo-spark"></i><i class="evo-spark"></i><i class="evo-spark"></i><img class="evo-pokemon" id="evoCinemaPokemon" alt="Pokémon evolving"/></div>
+  <div class="evo-status" id="evoCinemaStatus">Your Pokémon is gathering energy...</div><div class="evo-sub" id="evoCinemaNames"></div><div class="evo-progress"><span id="evoCinemaProgress"></span></div>
+ </div></div>
 
 <script id="pokestudy-polish-behaviour">
 (()=>{
