@@ -1040,6 +1040,101 @@ body{background:radial-gradient(circle at 8% 8%,#ffe29a 0,transparent 22%),radia
 #encounterOverlay .controls{display:flex;align-items:center;justify-content:center;gap:10px}#encounterOverlay #previewEncounterDex{order:1}#encounterOverlay #throwBall{order:2}#encounterOverlay #leaveEncounter{order:3}#encounterOverlay #previewEncounterDex{font-size:12px;padding:10px 13px}#encounterOverlay #throwBall{font-size:13px;padding:12px 17px}#encounterOverlay #leaveEncounter{font-size:12px;padding:10px 13px}.dex-panel-top{align-items:center}.dex-close-top{background:#fff0cf!important;border:2px solid #254c63!important;color:#254c63!important;border-radius:10px!important;font-weight:1000!important;padding:10px 15px!important}#dexOverlay #dexTitle{color:#d83f52!important}#dexOverlay .dex-entry.caught{background:linear-gradient(145deg,#ffe58a,#f7c65e)!important}#dexOverlay .dex-entry.unknown{background:linear-gradient(145deg,#dff1ee,#c9e2df)!important}
 .session-modal{position:fixed;inset:0;z-index:90;background:#102f48b8;backdrop-filter:blur(7px);display:none;place-items:center;padding:18px}.session-modal.open{display:grid}.session-modal[hidden]{display:none!important}.session-modal-card{width:min(480px,100%);background:linear-gradient(145deg,#fff8e4,#e0f1e8);border:3px solid #244c64;border-radius:22px;padding:24px;box-shadow:0 12px 0 #17374d55,0 24px 70px #10283b66;text-align:left}.session-modal-card h2{margin:8px 0;color:#173e5b;font-size:25px}.session-modal-card p{color:#557080;line-height:1.5}.session-subject-label{display:block;font-size:12px;font-weight:900;color:#345a6b;margin:15px 0 6px}.session-modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.session-modal-actions .btn{min-height:44px}.session-modal-actions #saveSessionChoice{grid-column:1/-1}@media(max-width:600px){.timer-options{align-items:stretch}.strict-toggle,.battle-credit{width:100%}.session-modal-actions{grid-template-columns:1fr}.session-modal-actions #saveSessionChoice{grid-column:auto}}
 
+
+/* v4 art direction: a brighter, more adventurous Pokémon-world feel */
+:root{
+ --ink:#173b56;--muted:#557488;--coral:#ed4d5d;--sun:#ffd45f;
+ --sky:#bcecff;--leaf:#79bd78;--sea:#54b9c5;
+}
+body{
+ font-family:"Trebuchet MS","Arial Rounded MT Bold",system-ui,sans-serif!important;
+ background:
+  radial-gradient(ellipse at 12% 8%,#fff0a8 0 5%,transparent 26%),
+  radial-gradient(ellipse at 88% 13%,#b6e9ff 0 8%,transparent 30%),
+  linear-gradient(180deg,#bdeaf1 0%,#dff5df 43%,#f4d9a8 100%)!important;
+ background-attachment:fixed!important;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.25;
+ background-image:radial-gradient(#fff 1.2px,transparent 1.2px);
+ background-size:28px 28px;
+}
+.trainer-tab{
+ font-family:"Trebuchet MS","Arial Rounded MT Bold",system-ui,sans-serif!important;
+ font-size:14px!important;font-weight:900!important;letter-spacing:.45px!important;
+ text-transform:none!important;border-radius:13px!important;
+}
+.trainer-tab.active{box-shadow:inset 0 2px 0 #fff9,0 5px 0 #a87926,0 0 18px #ffdf6b88!important}
+.top .brand{font-family:"Trebuchet MS",system-ui,sans-serif!important;letter-spacing:-1.2px!important}
+.pokemon-center-room{
+ background:linear-gradient(180deg,#d7f3ef 0 64%,#c8e5a4 64% 72%,#d4a16d 72% 100%)!important;
+}
+.center-room-windows.pokemon-landscape{
+ display:block!important;position:relative!important;isolation:isolate;
+ height:190px!important;margin:0 3%!important;overflow:hidden!important;
+ border:5px solid #285a70!important;border-radius:18px!important;
+ background:linear-gradient(180deg,#73c8e9 0%,#b9eafa 55%,#e5f5c9 56%,#a9d28b 100%)!important;
+ box-shadow:inset 0 0 0 5px #fff2,0 7px 0 #285a7033!important;
+}
+.pokemon-landscape:before{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:45%;
+ background:linear-gradient(160deg,transparent 0 12%,#83bd72 12% 100%);
+ clip-path:polygon(0 45%,13% 12%,27% 43%,42% 3%,58% 40%,74% 9%,100% 48%,100% 100%,0 100%);
+ z-index:-1;
+}
+.pokemon-landscape:after{
+ content:"";position:absolute;left:-3%;right:-3%;bottom:-8%;height:38%;
+ background:linear-gradient(180deg,#79b96d,#4f9b65);
+ border-radius:50% 50% 0 0/35% 35% 0 0;z-index:-1;
+}
+.landscape-sun{position:absolute;right:12%;top:17%;width:48px;height:48px;border-radius:50%;background:#ffe27a;box-shadow:0 0 0 12px #fff3,0 0 34px #fff4a8;animation:sunGlow 4s ease-in-out infinite}
+.landscape-cloud{position:absolute;width:95px;height:24px;border-radius:30px;background:#fff8df;opacity:.9;animation:cloudDrift 22s linear infinite}
+.landscape-cloud:before,.landscape-cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}
+.landscape-cloud:before{width:38px;height:34px;left:18px;bottom:0}.landscape-cloud:after{width:48px;height:40px;right:12px;bottom:0}
+.cloud-one{left:12%;top:23%}.cloud-two{left:56%;top:34%;transform:scale(.72);animation-duration:30s}
+.landscape-hill{position:absolute;bottom:-30%;width:62%;height:85%;border-radius:50% 50% 0 0}
+.hill-back{left:-12%;background:#8ac47d;transform:rotate(-8deg)}
+.hill-front{right:-12%;background:#5eaa70;transform:rotate(8deg)}
+.landscape-tree{position:absolute;bottom:20%;font-size:32px;color:#fff1a8;text-shadow:0 3px 0 #427c54;z-index:2}
+.tree-one{left:20%}.tree-two{right:24%;bottom:15%;font-size:24px}
+.landscape-caption{position:absolute;right:14px;bottom:9px;color:#174c61;font-size:10px;font-weight:1000;letter-spacing:1px;text-shadow:0 1px #fff8;z-index:3}
+@keyframes sunGlow{50%{box-shadow:0 0 0 17px #fff2,0 0 45px #fff4a8}}
+@keyframes cloudDrift{0%{translate:-10px 0}50%{translate:22px 0}100%{translate:-10px 0}}
+/* Gym badges: individual, jewel-like anime-inspired silhouettes rather than repeated generic tokens */
+.regional-badge-case{background:linear-gradient(145deg,#e8f7e9,#d7eef0 55%,#fff0d0)!important;border:3px solid #4d8991!important;box-shadow:0 7px 0 #285b7040!important}
+.regional-badge-item{
+ position:relative;min-height:132px!important;padding:12px 7px 10px!important;
+ background:linear-gradient(145deg,#fff9e8,#f8e5b9)!important;
+ border:2px solid #b99b5c!important;border-bottom:5px solid #94743c!important;
+ border-radius:15px 15px 20px 20px!important;
+ box-shadow:inset 0 0 0 3px #fff8,0 4px 7px #34596a20!important;
+ transition:transform .18s,filter .18s;
+}
+.regional-badge-item:hover{transform:translateY(-4px) rotate(-1deg);filter:saturate(1.18)}
+.regional-gem{
+ width:48px!important;height:48px!important;border:3px solid #fff5d7!important;
+ border-radius:0!important;clip-path:polygon(50% 0%,86% 13%,100% 48%,79% 91%,50% 100%,15% 83%,0 48%,17% 12%)!important;
+ font-size:24px!important;color:#214d61!important;
+ box-shadow:0 0 0 2px #8e784d,0 5px 0 #8b6b3d!important;
+}
+.regional-badge-region:nth-of-type(odd) .regional-badge-item:nth-child(4n+1) .regional-gem{background:linear-gradient(145deg,#fff6a6,#e4a92e)!important}
+.regional-badge-region:nth-of-type(odd) .regional-badge-item:nth-child(4n+2) .regional-gem{background:linear-gradient(145deg,#d8fbff,#55b9d2)!important}
+.regional-badge-region:nth-of-type(odd) .regional-badge-item:nth-child(4n+3) .regional-gem{background:linear-gradient(145deg,#ffd7b0,#ef7554)!important}
+.regional-badge-region:nth-of-type(odd) .regional-badge-item:nth-child(4n) .regional-gem{background:linear-gradient(145deg,#e5ffd1,#69b878)!important}
+.regional-badge-region:nth-of-type(even) .regional-badge-item:nth-child(4n+1) .regional-gem{background:linear-gradient(145deg,#f5d5ff,#a76cc9)!important}
+.regional-badge-region:nth-of-type(even) .regional-badge-item:nth-child(4n+2) .regional-gem{background:linear-gradient(145deg,#fff0fa,#e77fac)!important}
+.regional-badge-region:nth-of-type(even) .regional-badge-item:nth-child(4n+3) .regional-gem{background:linear-gradient(145deg,#d6e6ff,#688ed8)!important}
+.regional-badge-region:nth-of-type(even) .regional-badge-item:nth-child(4n) .regional-gem{background:linear-gradient(145deg,#ffe3bb,#c98b58)!important}
+.regional-badge-item strong{font-family:"Trebuchet MS",system-ui,sans-serif!important;font-size:12px!important;font-weight:1000!important;color:#244b61!important}
+.regional-badge-item small{font-size:8px!important;color:#8c6733!important}
+.regional-badge-item em{font-style:normal!important;font-size:10px!important;line-height:1.3!important;color:#637a6d!important}
+.regional-badge-item.locked{opacity:.86!important;filter:saturate(.72)!important}
+.regional-badge-item.earned{background:linear-gradient(145deg,#fff1a9,#ffd46a)!important;border-color:#d29a2c!important}
+.regional-badge-item.earned .regional-gem{animation:badgeShine 3s ease-in-out infinite}
+@keyframes badgeShine{50%{filter:brightness(1.18);transform:translateY(-2px) rotate(4deg)}}
+.controls .btn,.trainer-tab,.preset{font-family:"Trebuchet MS",system-ui,sans-serif!important}
+@media(max-width:650px){.center-room-windows.pokemon-landscape{height:135px!important}.landscape-caption{font-size:8px}.regional-badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
 </style></head>
 <body>
 <button class="help-menu-trigger" id="helpMenuTrigger" type="button" aria-expanded="false" aria-controls="trainerGuide">☰ <span>TRAINER GUIDE</span></button>
@@ -1136,7 +1231,7 @@ body{background:radial-gradient(circle at 8% 8%,#ffe29a 0,transparent 22%),radia
 <div class="timer-view-toggle" style="display:flex;justify-content:center;gap:7px;margin:-3px 0 14px">
  <button type="button" class="btn soft tiny" id="showRemaining" aria-pressed="true">Time left</button>
  <button type="button" class="btn outline tiny" id="showElapsed" aria-pressed="false">Time elapsed</button>
-</div><div class="controls"><button class="btn primary" id="start">START TRAINING</button><button class="btn soft" id="reset">RESET</button><button class="btn finish" id="finish">FINISH SESSION</button><label class="break-setting" for="breakMinutes">BREAK <input id="breakMinutes" type="number" min="1" max="60" value="5" aria-label="Break duration in minutes"> MIN</label><button class="btn soft" id="startBreak" type="button">☕ START BREAK</button><button class="btn outline" id="fullscreenTimer" type="button" aria-pressed="false">⛶ FULL SCREEN</button></div><div class="timer-options"><label class="strict-toggle"><input type="checkbox" id="strictMode"> <span><strong>Strict Mode</strong><small>Lock this session until the timer reaches zero.</small></span></label><span class="battle-credit" id="battleCreditDisplay">⚔ 0 battle credits · 45 focused minutes each</span></div><p class="hint" id="timerHint">Choose a subject, pick a duration, and earn some XP.</p><div class="partner-cheer" id="partnerCheer" aria-live="polite" hidden></div>
+</div><div class="controls"><button class="btn primary" id="start">START TRAINING</button><button class="btn soft" id="reset">RESET</button><button class="btn finish" id="finish">FINISH SESSION</button><label class="break-setting" for="breakMinutes">BREAK <input id="breakMinutes" type="number" min="1" max="60" value="5" aria-label="Break duration in minutes"> MIN</label><button class="btn soft" id="startBreak" type="button">☕ START BREAK</button><button class="btn outline" id="fullscreenTimer" type="button" aria-pressed="false">EXPAND TIMER</button></div><div class="timer-options"><label class="strict-toggle"><input type="checkbox" id="strictMode"> <span><strong>Strict Mode</strong><small>Lock this session until the timer reaches zero.</small></span></label><span class="battle-credit" id="battleCreditDisplay">⚔ 0 battle credits · 45 focused minutes each</span></div><p class="hint" id="timerHint">Choose a subject, pick a duration, and earn some XP.</p><div class="partner-cheer" id="partnerCheer" aria-live="polite" hidden></div>
 <div class="companion"><img class="mon-img" id="monImage" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png" alt="Eevee"/><div style="flex:1;min-width:0"><div class="hint">YOUR STUDY PARTNER</div><div class="companion-name" id="monName">Eevee ♡</div><div class="partner-level-note" id="partnerLevelNote">Your active partner earns Pokémon XP from study sessions.</div><div class="hint"><span id="xp">0</span> XP · Level <span id="level">1</span></div><div class="xpbar"><div class="xpfill" id="xpFill"></div></div><div class="hint" id="xpHint">Complete a session to earn XP!</div></div></div>
 <button class="btn outline tiny starter-change" id="changeStarter">BROWSE PARTNERS</button>
 </div>
@@ -1174,7 +1269,7 @@ body{background:radial-gradient(circle at 8% 8%,#ffe29a 0,transparent 22%),radia
  const room=document.createElement('div');room.className='pokemon-center-room';
  room.innerHTML=`
   <div class="center-room-sign"><span class="center-sign-ball"></span><div><strong>POKÉMON CENTER</strong><small>TRAINER REST & RECOVERY STATION</small></div><span class="center-open">● OPEN</span></div>
-  <div class="center-room-windows"><div class="center-window"><span class="window-cloud"></span><small>INDIGO PLATEAU · TRAINER LOUNGE</small></div><div class="healing-station"><div class="station-light"></div><div class="capsule-row"><i></i><i></i><i></i><i></i></div><small>POKÉMON HEALING UNIT</small></div></div>
+  <div class="center-room-windows pokemon-landscape" role="img" aria-label="A view across a bright Pokémon-inspired landscape"><span class="landscape-sun"></span><span class="landscape-cloud cloud-one"></span><span class="landscape-cloud cloud-two"></span><span class="landscape-hill hill-back"></span><span class="landscape-hill hill-front"></span><span class="landscape-tree tree-one">✦</span><span class="landscape-tree tree-two">✦</span><span class="landscape-caption">INDIGO PLATEAU · THE WORLD IS YOURS TO EXPLORE</span></div>
   <div class="center-counter"><div class="counter-top"><span>TRAINER TERMINAL</span><span>PC · FOCUS NETWORK</span></div><div class="center-counter-inner"><div class="center-terminal"></div><div class="center-controls"></div><div class="partner-nook"><div class="partner-nook-label">YOUR PARTNER IS WAITING</div><img class="partner-peek" alt="Your partner Pokémon"><strong class="partner-peek-name">Your Pokémon</strong><small>Ready for today's adventure</small><button class="partner-jump" type="button">VIEW YOUR TEAM →</button></div></div><div class="counter-front"><span>POKÉMON CENTER</span><span>TRAINER SERVICES · EST. KANTO</span></div></div>
   <div class="center-floor-sign">REST · TRAIN · EXPLORE <b>✦</b> YOUR NEXT ADVENTURE STARTS HERE</div>`;
  const terminal=room.querySelector('.center-terminal'),controlDock=room.querySelector('.center-controls');
@@ -1321,20 +1416,20 @@ function toggleTimerFullscreen(){
  if(document.fullscreenElement===card||card.classList.contains('timer-focus-fullscreen')){
   if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
   card.classList.remove('timer-focus-fullscreen');
-  $('fullscreenTimer').textContent='⛶ FULL SCREEN';$('fullscreenTimer').setAttribute('aria-pressed','false');
+  $('fullscreenTimer').textContent='EXPAND TIMER';$('fullscreenTimer').setAttribute('aria-pressed','false');
   return;
  }
  if(card.requestFullscreen){
-  card.requestFullscreen().then(()=>{$('fullscreenTimer').textContent='✕ EXIT FULL SCREEN';$('fullscreenTimer').setAttribute('aria-pressed','true')}).catch(()=>{card.classList.add('timer-focus-fullscreen');$('fullscreenTimer').textContent='✕ EXIT FULL SCREEN';$('fullscreenTimer').setAttribute('aria-pressed','true')});
+  card.requestFullscreen().then(()=>{$('fullscreenTimer').textContent='CLOSE FULL SCREEN';$('fullscreenTimer').setAttribute('aria-pressed','true')}).catch(()=>{card.classList.add('timer-focus-fullscreen');$('fullscreenTimer').textContent='CLOSE FULL SCREEN';$('fullscreenTimer').setAttribute('aria-pressed','true')});
  }else{
-  card.classList.add('timer-focus-fullscreen');$('fullscreenTimer').textContent='✕ EXIT FULL SCREEN';$('fullscreenTimer').setAttribute('aria-pressed','true');
+  card.classList.add('timer-focus-fullscreen');$('fullscreenTimer').textContent='CLOSE FULL SCREEN';$('fullscreenTimer').setAttribute('aria-pressed','true');
  }
 }
 $('fullscreenTimer').addEventListener('click',toggleTimerFullscreen);
 document.addEventListener('fullscreenchange',()=>{
  const card=document.querySelector('#view-timer .timer-card');
  const active=!!(card&&document.fullscreenElement===card);
- if($('fullscreenTimer')){$('fullscreenTimer').textContent=active?'✕ EXIT FULL SCREEN':'⛶ FULL SCREEN';$('fullscreenTimer').setAttribute('aria-pressed',active?'true':'false')}
+ if($('fullscreenTimer')){$('fullscreenTimer').textContent=active?'CLOSE FULL SCREEN':'EXPAND TIMER';$('fullscreenTimer').setAttribute('aria-pressed',active?'true':'false')}
 });
 const sessionModal=$('sessionModal');function openSessionModal(){if(!running&&remaining===duration*60)return toast('Start a session first ♡');if($('strictMode').checked&&running)return toast('Strict Mode is active. You can finish when the timer reaches zero.');const elapsed=Math.floor((duration*60-remaining)/60);if(elapsed<1)return toast('Study for at least one full minute before saving.');$('sessionModalSummary').textContent='You have '+elapsed+' focused minutes ready to save. You can correct the subject before saving.';const pick=$('sessionSubjectChoice');pick.innerHTML='';Array.from($('subject').options).forEach(o=>pick.add(new Option(o.text,o.value)));pick.value=$('subject').value;sessionModal.hidden=false;sessionModal.classList.add('open')}function closeSessionModal(){sessionModal.hidden=true;sessionModal.classList.remove('open')}function saveCurrentSession(subjectOverride){if(subjectOverride){let option=[...$('subject').options].find(o=>o.value===subjectOverride);if(!option){option=new Option(subjectOverride,subjectOverride);$('subject').add(option);data.subjects??=[];data.subjects.push(subjectOverride)}$('subject').value=subjectOverride}stop();closeSessionModal();if(record(false))toast('Session saved! XP added to your trainer and study partner.');else reset()}$('finish').addEventListener('click',openSessionModal);$('saveSessionChoice').addEventListener('click',()=>saveCurrentSession());$('changeSubjectSave').addEventListener('click',()=>saveCurrentSession($('sessionSubjectChoice').value));$('discardSessionChoice').addEventListener('click',()=>{stop();closeSessionModal();reset();toast('Session ended without saving. Your previous progress is safe.')});$('cancelSessionChoice').addEventListener('click',closeSessionModal);sessionModal.addEventListener('click',e=>{if(e.target===sessionModal)closeSessionModal()});
 document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>setDuration(Number(b.dataset.min))));$('applyCustom').addEventListener('click',()=>{const n=Number($('custom').value);if(!Number.isInteger(n)||n<1||n>300)return toast('Choose between 1 and 300 minutes');setDuration(n)});$('addSubject').addEventListener('click',()=>{const name=$('newSubject').value.trim();if(!name)return;if([...$('subject').options].some(o=>o.text.toLowerCase()===name.toLowerCase()))return toast('That subject is already on your team ♡');$('subject').add(new Option(name,name));$('subject').value=name;data.subjects??=[];data.subjects.push(name);$('newSubject').value='';save();toast('New subject joined your team!')});$('clearHistory').addEventListener('click',()=>{if(!data.sessions.length)return;if(confirm('Clear all adventure history, XP and streaks?')){data.sessions=[];data.xp=0;save();render();toast('Adventure log cleared')}});
