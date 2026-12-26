@@ -903,6 +903,49 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 .battle-panel{background:linear-gradient(145deg,#fff5dc,#dcefe8);border:3px solid #315b70;border-radius:20px;padding:20px;box-shadow:0 7px 0 #214c6330}.battle-intro{display:flex;justify-content:space-between;align-items:center}.battle-intro h3{margin:5px 0;color:#214c63;font-size:24px}.battle-emblem{font-size:45px}.battle-roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:15px 0}.battle-roster-card{border:2px solid #b7d0c7;border-radius:13px;background:#fff9e8;padding:8px;cursor:pointer;color:#244d60}.battle-roster-card.selected{border-color:#df4a58;background:#ffefd1;box-shadow:0 0 0 2px #df4a5833}.battle-roster-card img{width:90px;height:82px;object-fit:contain;display:block;margin:auto}.battle-roster-card strong,.battle-roster-card small{display:block}.battle-roster-card small{font-size:9px;margin-top:4px;color:#648273}.battle-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.battle-arena{margin-top:18px;padding:15px;border:3px solid #294f66;border-radius:16px;background:linear-gradient(#9fd4d6,#e4f1d8 45%,#f9edcf 46%);color:#21485e}.battle-opponent,.battle-player{display:grid;grid-template-columns:1fr 110px 1.2fr;gap:12px;align-items:center;padding:12px;background:#fff9e8d9;border:2px solid #9ebeb2;border-radius:13px}.battle-player{grid-template-columns:110px 1fr;margin-top:12px}.battle-opponent img,.battle-player img{width:105px;height:100px;object-fit:contain}.battle-opponent small,.battle-player small{display:block;font:900 10px ui-monospace,monospace;letter-spacing:1px;color:#6a8a7d}.battle-opponent strong,.battle-player strong{display:block;font-size:18px}.battle-mon-meta{font-size:10px;color:#668276;margin-top:3px}.battle-hp{margin-top:8px}.hp-label{display:flex;justify-content:space-between;font-size:11px}.hp-track{height:11px;border-radius:20px;background:#cddbd0;overflow:hidden;border:1px solid #a9c0b1}.hp-track i{height:100%;width:100%;display:block;background:#68c68d;transition:width .25s}.battle-message{margin:12px 0;padding:12px;border-radius:10px;background:#183e55;color:#fff3d2;font-weight:900;text-align:center;min-height:46px}.battle-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.battle-actions small{font:900 10px ui-monospace,monospace;letter-spacing:1px}.battle-moves,.battle-switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px}.battle-move,.battle-switch{border:2px solid #8fb6ac;border-radius:9px;background:#fff6df;color:#244d60;padding:9px;cursor:pointer;text-align:left}.battle-move strong,.battle-move small{display:block}.battle-move small{font-size:9px;color:#668276}.battle-switch{font-size:11px}.battle-switch.active{background:#f6d25f}.battle-switch:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:700px){.dex-device-shell{height:92vh;grid-template-columns:1fr;grid-template-rows:1fr 10px 1fr;overflow:auto}.dex-device-half{min-height:0;padding:12px}.dex-device-left{border-radius:18px 18px 8px 8px}.dex-device-right{border-radius:8px 8px 18px 18px}.dex-hinge{flex-direction:row}.dex-hinge i{height:100%;width:12px}.dex-hardware-top{height:48px}.dex-lens{width:42px;height:42px}.dex-left-screen img{height:45%;width:50%}.dex-hardware-controls{height:55px}.dex-keypad{height:45px}.battle-opponent{grid-template-columns:1fr 80px}.battle-opponent .battle-hp{grid-column:1/-1}.battle-player{grid-template-columns:80px 1fr}.battle-player img{width:78px}.battle-actions{grid-template-columns:1fr}.battle-moves,.battle-switches{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* Trainer identity and Battle Stadium interface refresh. Existing badge styling is intentionally preserved. */
+.trainer-hud{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:8px 14px;margin:12px 0 16px;background:linear-gradient(100deg,#fff4d8,#dcefe7);border:2px solid #315b70;border-bottom-width:5px;border-radius:14px;color:#244c5e}
+.trainer-hud img{width:42px;height:48px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 2px #17394b33)}
+.trainer-hud small,.battle-trainer-card small{display:block;font:900 9px ui-monospace,monospace;letter-spacing:1px;color:#668276}
+.trainer-hud strong{display:block;font-size:14px}
+.battle-setup{display:grid;grid-template-columns:1fr 58px 1fr;gap:10px;align-items:center;margin:18px 0;padding:12px;background:linear-gradient(100deg,#e3f2e6,#fff1d5);border:2px solid #a9c8bd;border-radius:15px}
+.battle-trainer-card{display:flex;align-items:center;gap:12px;min-width:0;padding:9px;background:#fff9e9;border:2px solid #c6d7c7;border-radius:12px}
+.battle-trainer-card img{width:72px;height:85px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 2px #183c4a33)}
+.battle-trainer-card strong{display:block;color:#214d62;font-size:16px}
+.battle-trainer-card span{display:block;font-size:10px;color:#688477;margin-top:4px}
+.battle-vs{font:1000 18px ui-monospace,monospace;text-align:center;color:#d84754;text-shadow:1px 2px #fff}
+.battle-roster-title{display:flex;justify-content:space-between;gap:10px;align-items:baseline;color:#244c60;font:900 11px ui-monospace,monospace;letter-spacing:.6px}
+.battle-roster-title span{font:600 10px system-ui;color:#6c887e;letter-spacing:0}
+.battle-roster-card{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.15s}
+.battle-roster-card.selected{border-color:#d94b57;box-shadow:inset 0 0 0 2px #f8d5a0,0 4px 0 #bd4651}
+.battle-arena{background:linear-gradient(180deg,#b8e0d5 0%,#e3efd9 46%,#c7e0bd 47%,#f7e9ca 100%);overflow:hidden}
+.battle-field{display:grid;grid-template-columns:1fr 42px 1fr;gap:8px;align-items:center;min-height:285px;padding:15px;background:linear-gradient(180deg,#a8d8d9 0 50%,#c3dcb4 50% 100%);border:2px solid #8bb8aa;border-radius:13px}
+.battle-side{min-width:0;padding:10px;background:#fff9e7e8;border:2px solid #a9c5b6;border-radius:14px;box-shadow:0 4px 0 #426d6130}
+.battle-side-label{display:flex;justify-content:space-between;align-items:center;gap:5px;color:#244f63;font-weight:900;font-size:12px}
+.battle-side-label b{font:900 8px ui-monospace,monospace;color:#719184}
+.battle-creature{height:130px;display:grid;place-items:center}
+.battle-creature img{width:min(100%,155px);height:130px;object-fit:contain;filter:drop-shadow(0 8px 5px #183b3c33)}
+.rival-side .battle-creature img{transform:scaleX(-1)}
+.battle-hp{padding:8px;background:#fffdf2;border:1px solid #c7d8c9;border-radius:9px}
+.battle-hp small{display:block;color:#668477;font-size:9px;margin-top:5px}
+.battle-vs-field{font-size:28px;color:#d94c55;text-align:center;text-shadow:1px 2px #fff}
+.battle-party{display:flex;gap:5px;margin-top:8px;justify-content:center}
+.party-dot{width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:#f4d35e;color:#9b7220;border:2px solid #fff;font-size:9px}
+.party-dot.active{background:#64bd8b;color:#fff;box-shadow:0 0 0 2px #2f7c5d}
+.party-dot.fainted{background:#d6d8d2;color:#7c8981}
+.battle-message{background:#183e55;border:2px solid #e6c65c;box-shadow:0 3px 0 #10334b;min-height:54px}
+.battle-command-panel{padding:12px;background:#fff7e2;border:2px solid #a8c4b6;border-radius:13px;margin:12px 0}
+.battle-command-head{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#244c60}
+.battle-command-head strong{font:900 11px ui-monospace,monospace}
+.battle-command-head span{font-size:10px;color:#688477}
+.battle-actions{margin:10px 0 0}
+.battle-move{min-height:53px;background:linear-gradient(#fff9e9,#f5e9cc);border:2px solid #b6cdbd;box-shadow:0 3px 0 #d3c5a7}
+.battle-move:hover{background:#ffedb9;border-color:#d5ae49}
+.battle-switch{background:#e8f2e8;border:2px solid #b5cdbb}
+.battle-switch.active{background:#f6d25f;border-color:#b68a2d}
+@media(max-width:650px){.trainer-hud{justify-content:center}.battle-setup{grid-template-columns:1fr 36px 1fr;padding:7px}.battle-trainer-card{display:block;text-align:center;padding:6px}.battle-trainer-card img{height:62px;width:56px}.battle-trainer-card strong{font-size:12px}.battle-field{grid-template-columns:1fr;gap:7px}.battle-vs-field{font-size:18px}.battle-side{display:grid;grid-template-columns:1fr 90px;align-items:center}.battle-side-label{grid-column:1/-1}.battle-creature{height:88px}.battle-creature img{height:88px}.battle-hp,.battle-party{grid-column:1/-1}.battle-roster-title{display:block}.battle-roster-title span{display:block;margin-top:4px}}
+
 </style></head>
 <body>
 <div class="starter-overlay" id="trainerOverlay" role="dialog" aria-modal="true" aria-labelledby="trainerTitle">
@@ -1007,13 +1050,16 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
  const header=document.querySelector('header.top'),layout=document.querySelector('.layout');
  if(!header||!layout||document.getElementById('trainerTabs'))return;
  const tabs=[
-  ['timer','⏱ Timer'],['team','🧢 My Team'],['dex','📕 Pokédex'],['battle','⚔️ Battle'],['adventure','🏅 Adventure'],['sound','🎵 Sound']
+  ['timer','⏱ Timer'],['team','🧢 My Team'],['dex','📕 Pokédex'],['battle','⚔️ Battle'],['adventure','🏅 Trainer Records'],['sound','🎵 Sound']
  ];
  const nav=document.createElement('nav');nav.id='trainerTabs';nav.className='trainer-tabs';nav.setAttribute('aria-label','PokéStudy sections');
  tabs.forEach(([id,label],i)=>{const b=document.createElement('button');b.type='button';b.className='trainer-tab'+(i===0?' active':'');b.dataset.tab=id;b.setAttribute('aria-selected',i===0?'true':'false');b.textContent=label;nav.appendChild(b)});
  header.insertAdjacentElement('afterend',nav);
+ const trainerHud=document.createElement('div');trainerHud.id='trainerHud';trainerHud.className='trainer-hud';
+ trainerHud.innerHTML='<img id="trainerHudArt" alt=""><div><small>YOUR TRAINER</small><strong id="trainerHudName">Choose your trainer</strong></div><button type="button" class="btn outline tiny" id="trainerHudChange">CHANGE</button>';
+ nav.insertAdjacentElement('afterend',trainerHud);
  const views=document.createElement('div');views.id='trainerViews';views.className='trainer-views';
- const make=(id,title,subtitle)=>{const p=document.createElement('section');p.id='view-'+id;p.className='trainer-view'+(id==='timer'?' active':'');p.innerHTML='<div class="view-heading"><div><div class="view-kicker">POKÉSTUDY · TRAINER MENU</div><h2>'+title+'</h2><p>'+subtitle+'</p></div><span class="view-chip">✦ ADVENTURE MODE</span></div>';views.appendChild(p);return p};
+ const make=(id,title,subtitle)=>{const p=document.createElement('section');p.id='view-'+id;p.className='trainer-view'+(id==='timer'?' active':'');p.innerHTML='<div class="view-heading"><div><div class="view-kicker">POKÉSTUDY · TRAINER MENU</div><h2>'+title+'</h2><p>'+subtitle+'</p></div></div>';views.appendChild(p);return p};
  const timer=make('timer','Pokémon Center','Welcome back, Trainer. Your focus terminal is ready.');
  const team=make('team','Your Pokémon Team','Choose your partner. Grow together, one study session at a time.');
  const dex=make('dex','Regional Pokédex','Your discoveries live here. See who you have caught and who is still waiting.');
@@ -1044,14 +1090,25 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
  if(stats)adventure.appendChild(stats);if(history)adventure.appendChild(history);
  if(music)sound.appendChild(music);
  const battlePanel=document.createElement('div');battlePanel.className='battle-panel';battlePanel.innerHTML=`
-  <div class="battle-intro"><div><span class="eyebrow">TRAINER CHALLENGE · PRACTICE ARENA</span><h3>Build your battle squad</h3><p>Choose up to three Pokémon you have caught. Your study partner is already on your roster.</p></div><span class="battle-emblem">⚔️</span></div>
+  <div class="battle-intro"><div><span class="eyebrow">POKÉSTUDY LEAGUE · TRAINER BATTLES</span><h3>Battle Stadium</h3><p>Build your squad, challenge a trainer, and battle until one team has no Pokémon left.</p></div><span class="battle-emblem">⚔️</span></div>
+  <div class="battle-setup">
+   <div class="battle-trainer-card"><img id="yourTrainerBattleArt" alt="Your trainer"><div><small>YOUR TRAINER</small><strong id="yourTrainerBattleName">Trainer</strong><span id="yourTrainerBattleRecord">0 wins</span></div></div>
+   <div class="battle-vs">VS</div>
+   <div class="battle-trainer-card rival-trainer-card"><img id="rivalTrainerBattleArt" alt="Rival trainer"><div><small>CHALLENGER</small><strong id="rivalTrainerBattleName">A rival awaits</strong><span id="rivalTrainerBattleTitle">Choose a battle to begin</span></div></div>
+  </div>
+  <div class="battle-roster-title"><strong>YOUR BATTLE SQUAD</strong><span>Choose up to three caught Pokémon · Your partner is included</span></div>
   <div id="battleRoster" class="battle-roster"></div>
-  <div class="battle-controls"><button class="btn primary" id="startBattle">Find a rival</button><span class="hint" id="battleStatus">No battle in progress.</span></div>
+  <div class="battle-controls"><button class="btn primary" id="startBattle">Find a rival</button><span class="hint" id="battleStatus">Choose your squad, then enter the arena.</span></div>
   <div id="battleArena" class="battle-arena" hidden>
-   <div class="battle-opponent"><div><small>RIVAL TRAINER</small><strong id="rivalName">Rival</strong><div class="battle-mon-meta" id="rivalMeta"></div></div><img id="rivalArt" alt="Opponent Pokémon"><div class="battle-hp"><div class="hp-label"><b id="rivalMonName">Wild Pokémon</b><span id="rivalHpText">100 / 100</span></div><div class="hp-track"><i id="rivalHpBar"></i></div></div></div>
+   <div class="battle-field">
+    <div class="battle-side rival-side"><div class="battle-side-label"><span id="rivalName">Rival trainer</span><b>OPPONENT</b></div><div class="battle-creature"><img id="rivalArt" alt="Opponent Pokémon"></div><div class="battle-hp"><div class="hp-label"><b id="rivalMonName">Wild Pokémon</b><span id="rivalHpText">100 / 100</span></div><div class="hp-track"><i id="rivalHpBar"></i></div><small id="rivalMeta"></small></div><div id="rivalParty" class="battle-party"></div></div>
+    <div class="battle-vs-field">⚔</div>
+    <div class="battle-side player-side"><div class="battle-side-label"><span id="playerTrainerLabel">Your trainer</span><b>YOU</b></div><div class="battle-creature"><img id="playerArt" alt="Your Pokémon"></div><div class="battle-hp"><div class="hp-label"><b id="playerMonName">Your Pokémon</b><span id="playerHpText">100 / 100</span></div><div class="hp-track"><i id="playerHpBar"></i></div><small id="playerMeta"></small></div><div id="playerParty" class="battle-party"></div></div>
+   </div>
    <div class="battle-message" id="battleMessage" aria-live="polite">A rival trainer approaches!</div>
-   <div class="battle-player"><img id="playerArt" alt="Your Pokémon"><div class="battle-player-info"><small>YOUR ACTIVE POKÉMON</small><strong id="playerMonName">Your Pokémon</strong><div class="battle-mon-meta" id="playerMeta"></div><div class="battle-hp"><div class="hp-label"><b>HP</b><span id="playerHpText">100 / 100</span></div><div class="hp-track"><i id="playerHpBar"></i></div></div></div></div>
-   <div class="battle-actions"><div><small>CHOOSE A MOVE</small><div id="battleMoves" class="battle-moves"></div></div><div><small>TEAM</small><div id="battleSwitches" class="battle-switches"></div></div></div>
+   <div class="battle-command-panel"><div class="battle-command-head"><strong>WHAT WILL YOUR POKÉMON DO?</strong><span>Choose a move or switch Pokémon</span></div>
+    <div class="battle-actions"><div><small>⚡ MOVES</small><div id="battleMoves" class="battle-moves"></div></div><div><small>🎒 YOUR TEAM</small><div id="battleSwitches" class="battle-switches"></div></div></div>
+   </div>
    <button class="btn outline tiny" id="leaveBattle">Retreat from battle</button>
   </div>`;
  battle.appendChild(battlePanel);
@@ -1529,31 +1586,158 @@ function openTrainerPicker(){
  $('confirmTrainer').disabled=false;$('confirmTrainer').textContent='Choose '+pendingTrainer.name+' ♡';$('trainerOverlay').classList.add('open');
 }
 $('confirmTrainer').addEventListener('click',()=>{
- data.trainerId=pendingTrainer.id;data.trainerName=pendingTrainer.name;data.trainerChosen=true;save();render();
+ data.trainerId=pendingTrainer.id;data.trainerName=pendingTrainer.name;data.trainerChosen=true;save();render();renderTrainerHud();
  $('trainerOverlay').classList.remove('open');
  if(!data.starterChosen)openStarter();
  toast(pendingTrainer.name+' is your trainer! ♡');
 });
 $('changeTrainer').addEventListener('click',()=>{pendingTrainer=TRAINERS.find(t=>t.id===data.trainerId)||TRAINERS[0];openTrainerPicker()});
+$('trainerHudChange')?.addEventListener('click',()=>{pendingTrainer=TRAINERS.find(t=>t.id===data.trainerId)||TRAINERS[0];openTrainerPicker()});
+function renderTrainerHud(){
+ const t=TRAINERS.find(x=>x.id===data.trainerId)||null;
+ const art=$('trainerHudArt'),name=$('trainerHudName');
+ if(art){art.src=t?'https://play.pokemonshowdown.com/sprites/trainers/'+t.id+'.png':'';art.style.display=t?'block':'none';art.onerror=()=>{art.style.display='none'}}
+ if(name)name.textContent=t?t.name:'Choose your trainer';
+ const yourArt=$('yourTrainerBattleArt');
+ if(yourArt){yourArt.src=t?'https://play.pokemonshowdown.com/sprites/trainers/'+t.id+'.png':'';yourArt.onerror=()=>{yourArt.style.opacity='.15'}}
+ if($('yourTrainerBattleName'))$('yourTrainerBattleName').textContent=t?t.name:'Trainer';
+ if($('playerTrainerLabel'))$('playerTrainerLabel').textContent=t?t.name:'Your trainer';
+ if($('yourTrainerBattleRecord'))$('yourTrainerBattleRecord').textContent=(Number(data.battleWins)||0)+' battle wins';
+}
+
 function openStarter(){pendingStarter={id:data.companion,name:data.companionName};activeRegion='All';renderFilters();renderStarterGrid();$('confirmStarter').textContent='Choose '+pendingStarter.name+' ♡';overlay.classList.add('open')}
 $('confirmStarter').addEventListener('click',()=>{data.companion=String(pendingStarter.id);data.companionName=(POKEMON.find(p=>String(p.id)===String(pendingStarter.id))||pendingStarter).name;data.starterChosen=true;data.caught=Array.from(new Set([...(data.caught||[]),Number(pendingStarter.id)]));data.seen=Array.from(new Set([...(data.seen||[]),Number(pendingStarter.id)]));save();render();renderDexCount();overlay.classList.remove('open');toast(pendingStarter.name+' joined your study adventure! ♡')});
 $('changeStarter').addEventListener('click',openStarter);
 // Turn-based trainer battle engine. Battle state is transient; collection/progression stays in the existing save.
-const BATTLE_OPPONENTS=[{name:'Bug Catcher Finn',ids:[10,13,16]},{name:'Lass Riley',ids:[39,52,133]},{name:'Hiker Marco',ids:[74,95,111]},{name:'Ace Trainer Nova',ids:[25,448,609]},{name:'Rival',ids:[155,393,495]}];
+const BATTLE_OPPONENTS=[
+ {name:'Bug Catcher Finn',title:'Bug Catcher · Route 2',sprite:'bug-catcher',ids:[10,13,16]},
+ {name:'Lass Riley',title:'Lass · Pewter outskirts',sprite:'lass',ids:[39,52,133]},
+ {name:'Hiker Marco',title:'Hiker · Mountain trail',sprite:'hiker',ids:[74,95,111]},
+ {name:'Ace Trainer Nova',title:'Ace Trainer · Indigo League',sprite:'ace-trainer-f',ids:[25,448,609]},
+ {name:'Rival',title:'League challenger',sprite:'rival',ids:[155,393,495]}
+];
 const TYPE_CHART={fire:{grass:2,ice:2,bug:2,steel:2,water:.5,fire:.5,rock:.5,dragon:.5},water:{fire:2,ground:2,rock:2,water:.5,grass:.5,dragon:.5},grass:{water:2,ground:2,rock:2,fire:.5,grass:.5,poison:.5,flying:.5,bug:.5,dragon:.5,steel:.5},electric:{water:2,flying:2,electric:.5,grass:.5,dragon:.5,ground:0},ground:{fire:2,electric:2,poison:2,rock:2,steel:2,grass:.5,bug:.5,flying:0},psychic:{fighting:2,poison:2,psychic:.5,steel:.5,dark:0},fighting:{normal:2,ice:2,rock:2,dark:2,steel:2,poison:.5,flying:.5,psychic:.5,bug:.5,fairy:.5,ghost:0},normal:{rock:.5,steel:.5,ghost:0}};
 const MOVE_BANK={fire:[['Ember',40,'fire'],['Flame Burst',70,'fire']],water:[['Water Pulse',60,'water'],['Aqua Jet',40,'water']],grass:[['Razor Leaf',55,'grass'],['Mega Drain',40,'grass']],electric:[['Thunder Shock',40,'electric'],['Spark',65,'electric']],psychic:[['Confusion',50,'psychic'],['Psybeam',65,'psychic']],ground:[['Mud-Slap',20,'ground'],['Bulldoze',60,'ground']],fighting:[['Karate Chop',50,'fighting'],['Brick Break',75,'fighting']],normal:[['Quick Attack',40,'normal'],['Swift',60,'normal']],rock:[['Rock Throw',50,'rock'],['Rock Slide',75,'rock']],poison:[['Acid',40,'poison'],['Sludge',65,'poison']],bug:[['Bug Bite',60,'bug'],['Struggle Bug',50,'bug']],ice:[['Icy Wind',55,'ice'],['Ice Beam',90,'ice']],fairy:[['Fairy Wind',40,'fairy'],['Draining Kiss',50,'fairy']],dark:[['Bite',60,'dark'],['Night Slash',70,'dark']],steel:[['Metal Claw',50,'steel'],['Iron Head',80,'steel']],flying:[['Wing Attack',60,'flying'],['Air Cutter',60,'flying']],dragon:[['Dragon Breath',60,'dragon'],['Dragon Claw',80,'dragon']],ghost:[['Astonish',30,'ghost'],['Shadow Ball',80,'ghost']]};
 let battleState=null,battleTeam=[];
 function ownedIds(){return Array.from(new Set([...(data.caught||[]).map(Number),Number(data.companion)].filter(Boolean)))}
-function renderBattleRoster(){const host=$('battleRoster');if(!host)return;const ids=ownedIds();if(!battleTeam.length)battleTeam=[Number(data.companion)];host.innerHTML='';ids.forEach(id=>{const p=POKEMON.find(x=>x.id===id)||{id,name:nationalDex.find(x=>x.id===id)?.name||'Pokémon #'+id};const b=document.createElement('button');b.type='button';b.className='battle-roster-card'+(battleTeam.includes(id)?' selected':'');b.innerHTML='<img src="'+ART(id)+'" alt=""><strong>'+p.name+'</strong><small>'+(battleTeam.includes(id)?'IN YOUR SQUAD':'ADD TO SQUAD')+'</small>';b.addEventListener('click',()=>{if(battleTeam.includes(id)){if(id!==Number(data.companion))battleTeam=battleTeam.filter(x=>x!==id)}else if(battleTeam.length<3)battleTeam.push(id);else toast('Your practice squad is limited to three Pokémon.');renderBattleRoster()});host.append(b)});if(!ids.length)host.innerHTML='<p class="empty">Choose a starter Pokémon before entering the Battle Stadium.</p>'}
-async function battleMon(id,level=5){let pk=null;try{pk=await fetch(API+'/pokemon/'+id).then(r=>r.ok?r.json():null)}catch{}const species=POKEMON.find(x=>x.id===id)||{name:pk?.name||'Pokémon #'+id};const types=pk?.types?.map(x=>x.type.name)||[(species.type||'normal').split(' / ')[0].toLowerCase()];const hp=Math.max(35,Math.round(((pk?.stats?.find(x=>x.stat.name==='hp')?.base_stat)||45)*.8+level*3));const primary=types[0]||'normal';const bank=MOVE_BANK[primary]||MOVE_BANK.normal;return{id,name:species.name,types,level,hp,maxHp:hp,moves:bank.map(x=>({name:x[0],power:x[1],type:x[2]})),art:ART(id)}}
-function hpPaint(side,mon){$(side+'HpText').textContent=Math.max(0,mon.hp)+' / '+mon.maxHp;$(side+'HpBar').style.width=Math.max(0,mon.hp)/mon.maxHp*100+'%';$(side+'HpBar').style.background=mon.hp/mon.maxHp<.25?'#e34c5b':mon.hp/mon.maxHp<.5?'#f0c64d':'#68c68d'}
-function renderBattleTurn(){if(!battleState)return;const p=battleState.player[battleState.active],r=battleState.rival;$('playerArt').src=p.art;$('playerMonName').textContent=p.name+' · Lv. '+p.level;$('playerMeta').textContent=p.types.join(' / ').toUpperCase();$('rivalArt').src=r.art;$('rivalMonName').textContent=r.name+' · Lv. '+r.level;$('rivalMeta').textContent=r.types.join(' / ').toUpperCase();$('rivalName').textContent=battleState.opponent;$('rivalHpText').textContent=Math.max(0,r.hp)+' / '+r.maxHp;$('rivalHpBar').style.width=Math.max(0,r.hp)/r.maxHp*100+'%';$('rivalHpBar').style.background=r.hp/r.maxHp<.25?'#e34c5b':r.hp/r.maxHp<.5?'#f0c64d':'#68c68d';hpPaint('player',p);$('battleMoves').innerHTML='';p.moves.forEach(m=>{const b=document.createElement('button');b.className='battle-move';b.innerHTML='<strong>'+m.name+'</strong><small>'+m.type.toUpperCase()+' · '+m.power+' power</small>';b.addEventListener('click',()=>battleAttack(m));$('battleMoves').append(b)});$('battleSwitches').innerHTML='';battleState.player.forEach((m,i)=>{const b=document.createElement('button');b.className='battle-switch'+(i===battleState.active?' active':'');b.textContent=m.name+' · '+Math.max(0,m.hp)+' HP';b.disabled=i===battleState.active||m.hp<=0;b.addEventListener('click',()=>{battleState.active=i;$('battleMessage').textContent='Go, '+m.name+'!';renderBattleTurn();rivalTurn()});$('battleSwitches').append(b)})}
+function renderBattleRoster(){
+ const host=$('battleRoster');if(!host)return;const ids=ownedIds();
+ if(!battleTeam.length&&data.companion)battleTeam=[Number(data.companion)];
+ host.innerHTML='';
+ ids.forEach(id=>{
+  const p=POKEMON.find(x=>x.id===id)||{id,name:nationalDex.find(x=>x.id===id)?.name||'Pokémon #'+id};
+  const b=document.createElement('button');b.type='button';b.className='battle-roster-card'+(battleTeam.includes(id)?' selected':'');
+  const xp=Number((data.pokemonXP||{})[id]||0),lvl=Math.floor(xp/100)+1;
+  b.innerHTML='<img src="'+ART(id)+'" alt=""><strong>'+p.name+'</strong><small>Lv. '+lvl+' · '+(battleTeam.includes(id)?'IN YOUR SQUAD':'ADD TO SQUAD')+'</small>';
+  b.addEventListener('click',()=>{
+   if(battleState)return toast('Finish or retreat from the current battle before changing your squad.');
+   if(battleTeam.includes(id)){if(id!==Number(data.companion))battleTeam=battleTeam.filter(x=>x!==id)}
+   else if(battleTeam.length<3)battleTeam.push(id);
+   else toast('Your squad has three places. Remove one Pokémon first.');
+   renderBattleRoster();
+  });host.append(b);
+ });
+ if(!ids.length)host.innerHTML='<p class="empty">Choose your starter Pokémon before entering the Battle Stadium.</p>';
+}
+async function battleMon(id,level=5){
+ let pk=null;try{pk=await fetch(API+'/pokemon/'+id).then(r=>r.ok?r.json():null)}catch{}
+ const species=POKEMON.find(x=>x.id===id)||{name:pk?.name||'Pokémon #'+id};
+ const types=pk?.types?.map(x=>x.type.name)||[(species.type||'normal').split(' / ')[0].toLowerCase()];
+ const xp=Number((data.pokemonXP||{})[id]||0),pokemonLevel=Math.max(level,Math.floor(xp/100)+1);
+ const baseHp=pk?.stats?.find(x=>x.stat.name==='hp')?.base_stat||45;
+ const hp=Math.max(35,Math.round(baseHp*.8+pokemonLevel*3));
+ const primary=types[0]||'normal',bank=MOVE_BANK[primary]||MOVE_BANK.normal;
+ return{id,name:species.name,types,level:pokemonLevel,hp,maxHp:hp,moves:bank.map(x=>({name:x[0],power:x[1],type:x[2]})),art:ART(id)};
+}
+function hpPaint(side,mon){
+ const hp=Math.max(0,mon.hp),ratio=hp/mon.maxHp;
+ $(side+'HpText').textContent=hp+' / '+mon.maxHp;
+ $(side+'HpBar').style.width=ratio*100+'%';
+ $(side+'HpBar').style.background=ratio<.25?'#e34c5b':ratio<.5?'#f0c64d':'#68c68d';
+}
+function renderPartyDots(side,team,active){
+ const host=$(side+'Party');if(!host)return;host.innerHTML='';
+ team.forEach((m,i)=>{const dot=document.createElement('span');dot.className='party-dot'+(m.hp<=0?' fainted':i===active?' active':'');dot.title=m.name+' · '+Math.max(0,m.hp)+' HP';dot.textContent=m.hp<=0?'×':'●';host.append(dot)});
+}
+function renderBattleTurn(){
+ if(!battleState)return;
+ const p=battleState.player[battleState.active],r=battleState.rivals[battleState.rivalIndex];
+ $('playerArt').src=p.art;$('playerMonName').textContent=p.name+' · Lv. '+p.level;$('playerMeta').textContent=p.types.join(' / ').toUpperCase();
+ $('rivalArt').src=r.art;$('rivalMonName').textContent=r.name+' · Lv. '+r.level;$('rivalMeta').textContent=r.types.join(' / ').toUpperCase();
+ $('rivalName').textContent=battleState.opponent;$('rivalTrainerBattleName').textContent=battleState.opponent;
+ hpPaint('player',p);hpPaint('rival',r);renderPartyDots('player',battleState.player,battleState.active);renderPartyDots('rival',battleState.rivals,battleState.rivalIndex);
+ $('battleMoves').innerHTML='';
+ p.moves.forEach(m=>{const b=document.createElement('button');b.className='battle-move';b.innerHTML='<strong>'+m.name+'</strong><small>'+m.type.toUpperCase()+' · '+m.power+' power</small>';b.addEventListener('click',()=>battleAttack(m));$('battleMoves').append(b)});
+ $('battleSwitches').innerHTML='';
+ battleState.player.forEach((m,i)=>{const b=document.createElement('button');b.className='battle-switch'+(i===battleState.active?' active':'');b.textContent=m.name+' · '+Math.max(0,m.hp)+' HP';b.disabled=i===battleState.active||m.hp<=0;b.addEventListener('click',()=>{if(!battleState||battleState.busy)return;battleState.busy=true;battleState.active=i;$('battleMessage').textContent='Go, '+m.name+'!';renderBattleTurn();setTimeout(()=>{if(battleState){battleState.busy=false;rivalTurn()}},350)});$('battleSwitches').append(b)});
+}
 function typeMult(move,defender){return defender.types.reduce((v,t)=>v*((TYPE_CHART[move.type]||{})[t]??1),1)}
-function battleFinish(win){if(!battleState)return;const arena=$('battleArena');if(win){const reward=40;battleTeam.forEach(id=>data.pokemonXP[id]=(Number(data.pokemonXP[id])||0)+reward);data.xp=(Number(data.xp)||0)+60;data.ballInventory??={poke:0,great:0,ultra:0,master:0};data.ballInventory.poke=(Number(data.ballInventory.poke)||0)+2;data.balls=data.ballInventory.poke;data.battleWins=(Number(data.battleWins)||0)+1;save();render();toast('Victory! +60 Trainer XP · +40 Pokémon XP · 2 Poké Balls!')}else toast('Battle over. Heal up and try again, Trainer.');$('battleMessage').textContent=win?'VICTORY! Your team wins the challenge!':'DEFEAT — your rival wins this round.';$('battleMoves').innerHTML='';$('battleSwitches').innerHTML='';$('battleStatus').textContent=win?'Victory recorded in your trainer profile.':'Battle ended. Your collection is safe.';battleState=null;$('startBattle').disabled=false;$('startBattle').textContent='Battle again';}
-function rivalTurn(){if(!battleState)return;const r=battleState.rival,p=battleState.player[battleState.active];if(r.hp<=0||p.hp<=0)return;const move=r.moves[Math.floor(Math.random()*r.moves.length)],mult=typeMult(move,p);const damage=Math.max(4,Math.round((move.power/5+ r.level*.7)*mult*(.82+Math.random()*.35)));p.hp=Math.max(0,p.hp-damage);$('battleMessage').textContent=r.name+' used '+move.name+'! '+(mult>1?'It was super effective! ':mult<1?'It was not very effective… ':'')+'-'+damage+' HP.';renderBattleTurn();if(p.hp<=0){const next=battleState.player.findIndex(x=>x.hp>0);if(next<0){setTimeout(()=>battleFinish(false),450);return}battleState.active=next;$('battleMessage').textContent=p.name+' fainted! Go, '+battleState.player[next].name+'!';renderBattleTurn()}}
-function battleAttack(move){if(!battleState)return;const p=battleState.player[battleState.active],r=battleState.rival;const mult=typeMult(move,r),stab=p.types.includes(move.type)?1.2:1;const damage=Math.max(3,Math.round((move.power/5+p.level*.75)*mult*stab*(.85+Math.random()*.3)));r.hp=Math.max(0,r.hp-damage);$('battleMessage').textContent=p.name+' used '+move.name+'! '+(mult>1?'Super effective! ':mult<1?'Not very effective… ':'')+'-'+damage+' HP.';renderBattleTurn();if(r.hp<=0){setTimeout(()=>battleFinish(true),400);return}setTimeout(rivalTurn,500)}
-$('startBattle').addEventListener('click',async()=>{if(battleState)return;if(!battleTeam.length)battleTeam=[Number(data.companion)];if(!battleTeam.length||!battleTeam[0])return toast('Choose your starter Pokémon first.');$('startBattle').disabled=true;$('battleStatus').textContent='Finding a rival…';const rivalPick=BATTLE_OPPONENTS[Math.floor(Math.random()*BATTLE_OPPONENTS.length)],enemyId=rivalPick.ids[Math.floor(Math.random()*rivalPick.ids.length)];const level=Math.max(5,Math.min(35,Math.floor((data.xp||0)/150)+5));const [player,rival]=await Promise.all([Promise.all(battleTeam.slice(0,3).map(id=>battleMon(id,level))),battleMon(enemyId,level)]);battleState={player,rival,active:0,opponent:rivalPick.name};$('battleArena').hidden=false;$('battleMessage').textContent=rivalPick.name+' challenges '+(data.trainerName||'you')+'!';$('battleStatus').textContent='Battle in progress';$('startBattle').textContent='Battle in progress';renderBattleTurn()});
-$('leaveBattle').addEventListener('click',()=>{if(!battleState)return;battleState=null;$('battleArena').hidden=true;$('battleStatus').textContent='You retreated. No Pokémon or items were lost.';$('startBattle').disabled=false;$('startBattle').textContent='Find a rival'});
+function battleFinish(win){
+ if(!battleState)return;const state=battleState;battleState=null;
+ if(win){
+  state.player.forEach(m=>data.pokemonXP[m.id]=(Number(data.pokemonXP[m.id])||0)+40);
+  data.xp=(Number(data.xp)||0)+60;data.ballInventory??={poke:0,great:0,ultra:0,master:0};
+  data.ballInventory.poke=(Number(data.ballInventory.poke)||0)+2;data.balls=data.ballInventory.poke;
+  data.battleWins=(Number(data.battleWins)||0)+1;save();render();toast('Victory! +60 Trainer XP · +40 Pokémon XP · 2 Poké Balls!');
+ }else toast('Battle over. Your team can rest and try again.');
+ $('battleMessage').textContent=win?'🏆 VICTORY! You defeated '+state.opponent+'!':'DEFEAT — '+state.opponent+' wins this match.';
+ $('battleMoves').innerHTML='';$('battleSwitches').innerHTML='';
+ $('battleStatus').textContent=win?'Victory recorded · rewards added to your save.':'Battle ended · your collection is safe.';
+ $('startBattle').disabled=false;$('startBattle').textContent='Challenge another trainer';
+ $('battleArena').classList.add('battle-finished');renderTrainerHud();renderBattleRoster();
+}
+function rivalTurn(){
+ if(!battleState||battleState.busy)return;
+ const r=battleState.rivals[battleState.rivalIndex],p=battleState.player[battleState.active];if(!r||!p)return;
+ battleState.busy=true;
+ const move=r.moves[Math.floor(Math.random()*r.moves.length)],mult=typeMult(move,p);
+ const damage=Math.max(4,Math.round((move.power/5+r.level*.7)*mult*(.82+Math.random()*.35)));
+ p.hp=Math.max(0,p.hp-damage);
+ $('battleMessage').textContent=r.name+' used '+move.name+'! '+(mult>1?'It was super effective! ':mult<1?'It was not very effective… ':'')+'-'+damage+' HP.';
+ renderBattleTurn();
+ if(p.hp<=0){
+  const next=battleState.player.findIndex(x=>x.hp>0);
+  if(next<0){battleState.busy=false;setTimeout(()=>battleFinish(false),350);return}
+  battleState.active=next;$('battleMessage').textContent=p.name+' fainted! Go, '+battleState.player[next].name+'!';renderBattleTurn();
+ }
+ setTimeout(()=>{if(battleState)battleState.busy=false},450);
+}
+function battleAttack(move){
+ if(!battleState||battleState.busy)return;battleState.busy=true;
+ const p=battleState.player[battleState.active],r=battleState.rivals[battleState.rivalIndex];
+ const mult=typeMult(move,r),stab=p.types.includes(move.type)?1.2:1;
+ const damage=Math.max(3,Math.round((move.power/5+p.level*.75)*mult*stab*(.85+Math.random()*.3)));
+ r.hp=Math.max(0,r.hp-damage);
+ $('battleMessage').textContent=p.name+' used '+move.name+'! '+(mult>1?'Super effective! ':mult<1?'Not very effective… ':'')+'-'+damage+' HP.';
+ renderBattleTurn();
+ if(r.hp<=0){
+  $('battleMessage').textContent=r.name+' fainted!';
+  const next=battleState.rivals.findIndex((x,i)=>i>battleState.rivalIndex&&x.hp>0);
+  if(next<0){setTimeout(()=>battleFinish(true),550);return}
+  setTimeout(()=>{if(!battleState)return;battleState.rivalIndex=next;battleState.busy=false;$('battleMessage').textContent=battleState.opponent+' sent out '+battleState.rivals[next].name+'!';renderBattleTurn()},550);
+  return;
+ }
+ setTimeout(()=>{if(battleState){battleState.busy=false;rivalTurn()}},450);
+}
+$('startBattle').addEventListener('click',async()=>{
+ if(battleState)return;if(!battleTeam.length&&data.companion)battleTeam=[Number(data.companion)];
+ if(!battleTeam.length||!battleTeam[0])return toast('Choose your starter Pokémon first.');
+ $('startBattle').disabled=true;$('battleStatus').textContent='A trainer is approaching…';$('battleArena').classList.remove('battle-finished');
+ const rivalPick=BATTLE_OPPONENTS[Math.floor(Math.random()*BATTLE_OPPONENTS.length)];
+ const level=Math.max(5,Math.min(35,Math.floor((data.xp||0)/150)+5));
+ try{
+  const [player,rivals]=await Promise.all([
+   Promise.all(battleTeam.slice(0,3).map(id=>battleMon(id,level))),
+   Promise.all(rivalPick.ids.slice(0,3).map(id=>battleMon(id,level)))
+  ]);
+  battleState={player,rivals,active:0,rivalIndex:0,opponent:rivalPick.name,busy:false};
+  const rivalArt=$('rivalTrainerBattleArt');rivalArt.src='https://play.pokemonshowdown.com/sprites/trainers/'+rivalPick.sprite+'.png';rivalArt.onerror=()=>{rivalArt.src='https://play.pokemonshowdown.com/sprites/trainers/ace-trainer-f.png'};
+  $('rivalTrainerBattleTitle').textContent=rivalPick.title;$('rivalTrainerBattleName').textContent=rivalPick.name;
+  $('battleArena').hidden=false;$('battleMessage').textContent=rivalPick.name+' challenges '+(data.trainerName||'you')+'!';$('battleStatus').textContent='Battle in progress · defeat the rival squad';$('startBattle').textContent='Battle in progress';
+  renderTrainerHud();renderBattleTurn();
+ }catch(err){$('battleStatus').textContent='Could not load the battle team. Check your internet connection.';$('startBattle').disabled=false;toast('Battle data could not load. Try again.')}
+});
+$('leaveBattle').addEventListener('click',()=>{if(!battleState)return;battleState=null;$('battleArena').hidden=true;$('battleArena').classList.remove('battle-finished');$('battleStatus').textContent='You retreated. No Pokémon or items were lost.';$('startBattle').disabled=false;$('startBattle').textContent='Find a rival'});
 renderBattleRoster();
-render();$('clock').textContent=fmt(remaining);const welcomed=localStorage.getItem('pokeStudy.welcomed')==='yes';if(!welcomed){$('welcomeOverlay').classList.add('open')}else if(!data.trainerChosen)openTrainerPicker();else if(!data.starterChosen)openStarter();if(data.pendingEncounter)showEncounter(data.pendingEncounter);$('welcomeStart').addEventListener('click',()=>{$('welcomeOverlay').classList.remove('open');localStorage.setItem('pokeStudy.welcomed','yes');if(!data.trainerChosen)openTrainerPicker();else if(!data.starterChosen)openStarter()});})();
+render();renderTrainerHud();$('clock').textContent=fmt(remaining);const welcomed=localStorage.getItem('pokeStudy.welcomed')==='yes';if(!welcomed){$('welcomeOverlay').classList.add('open')}else if(!data.trainerChosen)openTrainerPicker();else if(!data.starterChosen)openStarter();if(data.pendingEncounter)showEncounter(data.pendingEncounter);$('welcomeStart').addEventListener('click',()=>{$('welcomeOverlay').classList.remove('open');localStorage.setItem('pokeStudy.welcomed','yes');if(!data.trainerChosen)openTrainerPicker();else if(!data.starterChosen)openStarter()});})();
 </script></body></html>

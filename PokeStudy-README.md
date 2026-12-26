@@ -64,3 +64,13 @@ PokéStudy is an unofficial fan-made study project and is not affiliated with Ni
 - Added a Battle tab with a playable turn-based practice battle, selectable caught-Pokémon squad (up to three), move buttons, HP bars, switching, type effectiveness, AI rival turns and victory rewards.
 - Battle rewards add Trainer XP, individual Pokémon XP and Poké Balls. Battle state itself is temporary; owned Pokémon and progression are saved in the existing profile.
 - This is a first playable battle implementation; it is not yet a full competitive Pokémon simulator.
+
+
+## Trainer Records and Battle Stadium update
+
+- The repeated “Adventure Mode” label has been removed from section headings.
+- The former Adventure tab is now **Trainer Records**, which contains the study log, statistics and existing trainer badges. Badge styling is intentionally unchanged.
+- A persistent trainer identity chip shows the selected trainer and provides a Change control.
+- Battle Stadium now presents both trainers, their portraits, HP bars, move choices, switch controls and party indicators.
+- Each rival brings a three-Pokémon team. Victory rewards are granted after all three opponents are defeated.
+- Battle opponents and Pokémon artwork are loaded from online sprite/API sources, so an internet connection is required. This is a lightweight fan-made battle system, not a full official Pokémon battle simulator.
