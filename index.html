@@ -2735,6 +2735,38 @@ render();renderTrainerHud();$('clock').textContent=fmt(remaining);const welcomed
 }
 </style>
 
+
+<style id="v39-pikachu-reserved-zone">
+/* Contracted view only: move Pikachu into the left-side open timer area,
+   above the subject/settings panel. Fullscreen remains unchanged. */
+@media (min-width:761px) {
+ #view-timer .timer-card:not(:fullscreen):not(.timer-focus-fullscreen) #timerPikachuArt {
+  left:1.5%!important;
+  top:27%!important;
+  bottom:auto!important;
+  transform:none!important;
+  width:17%!important;
+  height:30%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  z-index:3!important;
+ }
+}
+@media (max-width:760px) {
+ #view-timer .timer-card:not(:fullscreen):not(.timer-focus-fullscreen) #timerPikachuArt {
+  left:1%!important;
+  top:23%!important;
+  bottom:auto!important;
+  transform:none!important;
+  width:16%!important;
+  height:24%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  z-index:3!important;
+ }
+}
+</style>
+
 </body></html>
 
 <style id="pokestudy-polish-v2">
