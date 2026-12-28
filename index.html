@@ -3331,6 +3331,49 @@ render();renderTrainerHud();$('clock').textContent=fmt(remaining);const welcomed
 @media(max-width:420px){.ps-session-celebration-card{padding:20px 14px}.ps-session-reward-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
+
+<style id="v73-fullscreen-break-visibility">
+/* Keep the existing break banner visible inside the timer's fullscreen element. */
+.timer-card:fullscreen #pokeStudyBreakBanner,
+.timer-focus-fullscreen #pokeStudyBreakBanner {
+  position:relative!important;inset:auto!important;top:auto!important;
+  z-index:10020!important;width:min(920px,100%)!important;
+  max-width:100%!important;margin:0 auto 22px!important;
+  flex:0 0 auto!important;
+}
+.timer-card:fullscreen #pokeStudyBreakBanner.active,
+.timer-focus-fullscreen #pokeStudyBreakBanner.active {display:flex!important}
+</style>
+<script id="v73-fullscreen-break-visibility-script">
+(()=>{
+  const bannerId='pokeStudyBreakBanner';
+  let originalParent=null, originalNext=null, moved=false;
+  function getCard(){return document.querySelector('#view-timer .timer-card')||document.querySelector('.timer-card')}
+  function getBanner(){return document.getElementById(bannerId)}
+  function inFullscreen(){const card=getCard();return !!card&&(document.fullscreenElement===card||card.classList.contains('timer-focus-fullscreen'))}
+  function syncBreakBannerFullscreen(){
+    const banner=getBanner(),card=getCard();
+    if(!banner||!card)return;
+    if(inFullscreen()){
+      if(!moved){originalParent=banner.parentNode;originalNext=banner.nextSibling;moved=true;}
+      if(banner.parentNode!==card)card.insertBefore(banner,card.firstChild);
+    }else if(moved){
+      if(originalParent){
+        if(originalNext&&originalNext.parentNode===originalParent)originalParent.insertBefore(banner,originalNext);
+        else originalParent.appendChild(banner);
+      }
+      moved=false;originalParent=null;originalNext=null;
+    }
+  }
+  document.addEventListener('fullscreenchange',syncBreakBannerFullscreen);
+  document.addEventListener('webkitfullscreenchange',syncBreakBannerFullscreen);
+  document.getElementById('fullscreenTimer')?.addEventListener('click',()=>setTimeout(syncBreakBannerFullscreen,80));
+  const observer=new MutationObserver(()=>{if(getBanner()&&inFullscreen())syncBreakBannerFullscreen()});
+  observer.observe(document.documentElement,{childList:true,subtree:true});
+  syncBreakBannerFullscreen();
+})();
+</script>
+
 </body></html>
 
 <style id="pokestudy-polish-v2">
