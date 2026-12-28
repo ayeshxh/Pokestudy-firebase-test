@@ -1430,6 +1430,40 @@ body:before{
 #start:disabled{opacity:.48!important;cursor:not-allowed!important;filter:grayscale(.35)}
 @media(max-width:600px){#pokeStudyBreakBanner{padding:14px;align-items:flex-start}#pokeStudyBreakBanner button{padding:10px;font-size:11px}}
 </style>
+
+<style id="pokestudy-v80-expanded-timer-corner-anchor">
+/* The sound control belongs to the expanded timer card only. */
+#view-timer .timer-card > .ps-music-dock { display:none; }
+#view-timer .timer-card.timer-focus-fullscreen > .ps-music-dock,
+#view-timer .timer-card:fullscreen > .ps-music-dock {
+  display:block !important;
+  position:absolute !important;
+  right:24px !important;
+  bottom:24px !important;
+  left:auto !important;
+  top:auto !important;
+  inset:auto 24px 24px auto !important;
+  transform:none !important;
+  margin:0 !important;
+  z-index:10050 !important;
+}
+#view-timer .timer-card.timer-focus-fullscreen,
+#view-timer .timer-card:fullscreen { position:fixed !important; }
+#view-timer .timer-card > .ps-music-dock .ps-music-pop {
+  position:absolute !important;
+  right:0 !important;
+  bottom:calc(100% + 12px) !important;
+  top:auto !important;
+}
+@media(max-width:600px){
+ #view-timer .timer-card.timer-focus-fullscreen > .ps-music-dock,
+ #view-timer .timer-card:fullscreen > .ps-music-dock {
+   right:14px !important; bottom:14px !important;
+   inset:auto 14px 14px auto !important;
+ }
+}
+</style>
+
 </head>
 <body>
 <button class="help-menu-trigger" id="helpMenuTrigger" type="button" aria-expanded="false" aria-controls="trainerGuide">☰ <span>TRAINER GUIDE</span></button>
@@ -3861,10 +3895,4 @@ body{background:radial-gradient(ellipse at 10% 12%,#fffaf0 0 20%,transparent 55%
 .timer-card:fullscreen .controls,.timer-focus-fullscreen .controls{display:flex!important;visibility:visible!important;opacity:1!important;flex-wrap:wrap!important;justify-content:center!important}
 .timer-card:fullscreen .partner-cheer,.timer-focus-fullscreen .partner-cheer{max-width:min(80vw,700px)!important}
 @media(max-width:600px){.ps-music-dock{right:14px!important;bottom:14px!important}.ps-music-pop{max-width:calc(100vw - 20px)!important;right:-4px!important;overflow-x:auto!important}.ps-music-pop .music-row{gap:5px!important}.ps-music-pop .music-option{padding:8px 9px!important;font-size:10px!important}}
-</style>
-
-<style id="pokestudy-v78-sound-dock-viewport-fix">
-.ps-music-dock{position:fixed!important;inset:auto 24px 24px auto!important;z-index:2147483000!important;transform:none!important;margin:0!important}
-.ps-music-dock>button{display:grid!important;place-items:center!important}
-@media(max-width:600px){.ps-music-dock{right:14px!important;bottom:14px!important}}
 </style>
