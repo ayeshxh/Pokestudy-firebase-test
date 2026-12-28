@@ -2003,24 +2003,61 @@ async function playSound(kind){
    $('soundStatus').textContent='Rainfall · layered drops & soft ambience';return;
   }
   if(kind==='cinematic'){
-   // Original cinematic space score: evolving string-like pads, pulsing low notes, arpeggios and a slow, hopeful motif.
-   const pad=ctx.createGain();pad.gain.value=.20;pad.connect(master);add(pad);
-   const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=1900;filter.connect(pad);add(filter);
-   const progression=[
-    {bass:55,chord:[110,164.81,220,261.63],arp:[440,523.25,659.25,523.25],lead:[659.25,783.99,880,783.99]},
-    {bass:49,chord:[98,146.83,196,246.94],arp:[392,493.88,587.33,493.88],lead:[587.33,659.25,783.99,659.25]},
-    {bass:65.41,chord:[130.81,196,261.63,329.63],arp:[523.25,659.25,783.99,659.25],lead:[783.99,880,987.77,880]},
-    {bass:43.65,chord:[87.31,130.81,174.61,220],arp:[349.23,440,523.25,440],lead:[523.25,659.25,698.46,659.25]}
+   // Original, study-friendly cinematic score: warm sustained string-like layers,
+   // a measured low ostinato and a restrained repeating harmonic lift. No copied melody.
+   const bus=ctx.createGain();bus.gain.value=.72;bus.connect(master);add(bus);
+   const soften=ctx.createBiquadFilter();soften.type='lowpass';soften.frequency.value=1450;soften.Q.value=.35;soften.connect(bus);add(soften);
+   const chords=[
+    [110,164.81,220,261.63],
+    [98,146.83,196,246.94],
+    [130.81,196,261.63,329.63],
+    [87.31,130.81,174.61,220]
    ];
-   let beat=0,bar=0;
-   const schedule=()=>{if(audio!==state||ctx.state!=='running')return;const now=ctx.currentTime,p=progression[bar%4],idx=beat%8;
-    if(idx===0){tone(p.bass,now,3.7,.15,'sine');p.chord.forEach((hz,i)=>tone(hz,now,3.4,.045+(i===0?.02:0),'triangle',filter,.55));}
-    const arpHz=p.arp[idx%4];tone(arpHz,now,1.05,.055,'sine',master,.025);
-    if(idx===2||idx===6)tone(p.lead[(bar+idx/2)%4],now,.95,.065,'triangle',master,.16);
-    if(idx===4)tone(p.lead[(bar+1)%4]*.5,now,1.65,.045,'sine',master,.24);
-    beat++;if(beat>=8){beat=0;bar++;}
+   const roots=[55,49,65.41,43.65];
+   let bar=0,step=0;
+   const stringChord=(freqs,when,duration)=>{
+    freqs.forEach((hz,i)=>{
+     const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+     o.type='sawtooth';o.frequency.setValueAtTime(hz,when);
+     o.detune.value=(i%2? -4:4);
+     f.type='lowpass';f.frequency.value=620+i*115;f.Q.value=.25;
+     g.gain.setValueAtTime(.0001,when);
+     g.gain.linearRampToValueAtTime(.018,when+1.15);
+     g.gain.setValueAtTime(.018,when+duration-1.0);
+     g.gain.linearRampToValueAtTime(.0001,when+duration);
+     o.connect(f);f.connect(g);g.connect(soften);o.start(when);o.stop(when+duration+.05);
+     add(o);add(g);add(f);
+    });
    };
-   schedule();state.timer=setInterval(schedule,760);$('soundStatus').textContent='Cinematic focus · original orchestral space ambience';return;
+   const pulse=(hz,when,duration,amp)=>{
+    const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+    o.type='triangle';o.frequency.setValueAtTime(hz,when);f.type='lowpass';f.frequency.value=210;
+    g.gain.setValueAtTime(.0001,when);g.gain.linearRampToValueAtTime(amp,when+.12);
+    g.gain.exponentialRampToValueAtTime(.0001,when+duration);
+    o.connect(f);f.connect(g);g.connect(bus);o.start(when);o.stop(when+duration+.03);
+    add(o);add(g);add(f);
+   };
+   const schedule=()=>{
+    if(audio!==state||ctx.state!=='running')return;
+    const now=ctx.currentTime;
+    if(step===0){
+     const ix=bar%4;stringChord(chords[ix],now,7.7);
+     pulse(roots[ix],now,2.8,.085);
+     pulse(roots[ix]*2,now+1.95,1.25,.035);
+     pulse(roots[ix]*1.5,now+3.9,1.3,.028);
+     bar++;
+    }else{
+     const ix=(bar-1)%4;
+     // A soft, repeating eighth-note figure gives forward motion without a busy melody.
+     const notes=chords[ix];
+     const note=notes[(step-1)%4]*2;
+     tone(note,now,.72,.018,'sine',soften,.12);
+     if(step===4) pulse(roots[ix]*2,now,.9,.025);
+    }
+    step=(step+1)%8;
+   };
+   schedule();state.timer=setInterval(schedule,970);
+   $('soundStatus').textContent='Cinematic focus · warm strings & steady, gentle pulse';return;
   }
   if(kind==='piano'){
    const chords=[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[293.66,349.23,440,523.25],[196,246.94,293.66,392]];let step=0;
@@ -2032,7 +2069,7 @@ async function playSound(kind){
  }catch(err){stopSound();$('soundStatus').textContent='Audio blocked — tap a sound again';toast('Audio could not start. Tap once more and check browser sound permissions.');console.error(err)}
 }
 document.querySelectorAll('.music-option').forEach(b=>b.addEventListener('click',()=>playSound(b.dataset.sound)));
-$('volume').addEventListener('input',()=>{if(audio)audio.gain.gain.value=Number($('volume').value)/100*.72});
+$('volume').addEventListener('input',()=>{if(audio)audio.gain.gain.value=Number($('volume').value)/100*.88});
 $('testAudio').addEventListener('click',async()=>{
  const Ctx=window.AudioContext||window.webkitAudioContext;
  if(!Ctx){$('soundStatus').textContent='Web Audio unavailable';return}
@@ -3372,14 +3409,45 @@ render();renderTrainerHud();$('clock').textContent=fmt(remaining);const welcomed
 
 
 <style>
-.ps-extension-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 13px;padding:7px 10px}.ps-extension-label{font-size:10px;letter-spacing:1.3px;font-weight:900;color:#8b806f;margin-right:3px}.ps-extension-row button{border:1px solid #b9c8c1;background:#f4f8ef;color:#28475c;border-radius:10px;padding:8px 13px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 1px 2px #253d5020}.ps-extension-row button:hover{background:#e8f2e4;transform:translateY(-1px)}.controls{gap:7px;align-items:center}.controls .btn{padding:11px 15px}.ps-music-dock{position:fixed!important;right:24px!important;bottom:24px!important;z-index:10050!important}.ps-music-dock>button{width:46px;height:46px;display:grid;place-items:center;border:1px solid #8fa7a1;border-radius:50%;background:#fff8e9;color:#24445e;padding:0;box-shadow:0 4px 14px #193d5a30;cursor:pointer}.ps-music-dock>button svg{width:22px;height:22px;fill:currentColor}.ps-music-dock>button:hover{transform:translateY(-2px);background:#fff}.timer-card:fullscreen,.timer-focus-fullscreen{position:relative}.timer-focus-fullscreen .ps-extension-row,.timer-card:fullscreen .ps-extension-row,.timer-focus-fullscreen .timer-view-toggle,.timer-card:fullscreen .timer-view-toggle,.timer-focus-fullscreen .break-setting,.timer-card:fullscreen .break-setting,.timer-focus-fullscreen #startBreak,.timer-card:fullscreen #startBreak,.timer-focus-fullscreen #reset,.timer-card:fullscreen #reset,.timer-focus-fullscreen #fullscreenTimer,.timer-card:fullscreen #fullscreenTimer{display:none!important}.timer-focus-fullscreen .controls,.timer-card:fullscreen .controls{gap:10px;margin-top:18px}.timer-focus-fullscreen .controls #start,.timer-card:fullscreen .controls #start,.timer-focus-fullscreen .controls #finish,.timer-card:fullscreen .controls #finish{min-width:145px}.ps-music-pop{position:absolute;right:0;bottom:calc(100% + 10px);width:max-content;max-width:min(92vw,720px);padding:10px;background:#fff9e8;border:2px solid #315b70;border-radius:13px;box-shadow:0 8px 22px #193d5a33}.ps-music-pop[hidden]{display:none}.ps-music-pop .music-row{display:flex!important;flex-flow:row nowrap!important;align-items:center;gap:7px!important;margin:8px 0!important}.ps-music-pop .music-option{white-space:nowrap!important;padding:10px 13px!important;font-size:12px!important}.ps-music-pop .music{margin:0!important;padding:9px!important}.ps-music-pop .section-title,.ps-music-pop>.hint,.ps-music-pop .add-row,.ps-music-pop .sound-note,.ps-music-pop #testAudio{display:none!important}.timer-card:fullscreen,.timer-focus-fullscreen{position:relative}
+.ps-extension-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 13px;padding:7px 10px}.ps-extension-label{font-size:10px;letter-spacing:1.3px;font-weight:900;color:#8b806f;margin-right:3px}.ps-extension-row button{border:1px solid #b9c8c1;background:#f4f8ef;color:#28475c;border-radius:10px;padding:8px 13px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 1px 2px #253d5020}.ps-extension-row button:hover{background:#e8f2e4;transform:translateY(-1px)}.controls{gap:7px;align-items:center}.controls .btn{padding:11px 15px}.ps-music-dock{position:absolute!important;right:22px!important;bottom:18px!important;z-index:10050!important}.ps-music-dock>button{width:46px;height:46px;display:grid;place-items:center;border:1px solid #8fa7a1;border-radius:50%;background:#fff8e9;color:#24445e;padding:0;box-shadow:0 4px 14px #193d5a30;cursor:pointer}.ps-music-dock>button svg{width:22px;height:22px;fill:currentColor}.ps-music-dock>button:hover{transform:translateY(-2px);background:#fff}.timer-card:fullscreen,.timer-focus-fullscreen{position:relative}.timer-focus-fullscreen .ps-extension-row,.timer-card:fullscreen .ps-extension-row,.timer-focus-fullscreen .timer-view-toggle,.timer-card:fullscreen .timer-view-toggle,.timer-focus-fullscreen .break-setting,.timer-card:fullscreen .break-setting,.timer-focus-fullscreen #startBreak,.timer-card:fullscreen #startBreak,.timer-focus-fullscreen #reset,.timer-card:fullscreen #reset,.timer-focus-fullscreen #fullscreenTimer,.timer-card:fullscreen #fullscreenTimer{display:none!important}.timer-focus-fullscreen .controls,.timer-card:fullscreen .controls{gap:10px;margin-top:18px}.timer-focus-fullscreen .controls #start,.timer-card:fullscreen .controls #start,.timer-focus-fullscreen .controls #finish,.timer-card:fullscreen .controls #finish{min-width:145px}.ps-music-pop{position:absolute;right:0;bottom:calc(100% + 10px);width:max-content;max-width:min(92vw,720px);padding:10px;background:#fff9e8;border:2px solid #315b70;border-radius:13px;box-shadow:0 8px 22px #193d5a33}.ps-music-pop[hidden]{display:none}.ps-music-pop .music-row{display:flex!important;flex-flow:row nowrap!important;align-items:center;gap:7px!important;margin:8px 0!important}.ps-music-pop .music-option{white-space:nowrap!important;padding:10px 13px!important;font-size:12px!important}.ps-music-pop .music{margin:0!important;padding:9px!important}.ps-music-pop .section-title,.ps-music-pop>.hint,.ps-music-pop .add-row,.ps-music-pop .sound-note,.ps-music-pop #testAudio{display:none!important}.timer-card:fullscreen,.timer-focus-fullscreen{position:relative}
 </style>
 <script>
 (()=>{
  const $=id=>document.getElementById(id);
- // Compact Sound Lab control lives at the lower-right of the expanded timer; original Sound Lab stays in place otherwise.
+ // Sound control is mounted INSIDE the expanded timer, never at viewport/page level.
  const card=document.querySelector('.timer-card'),sound=document.querySelector('.music');
- if(card&&sound){const dock=document.createElement('div');dock.className='ps-music-dock';dock.innerHTML='<button type="button" aria-label="Sound settings" title="Sound settings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a3.5 3.5 0 0 0-2-3.16v6.32a3.5 3.5 0 0 0 2-3.16zm-2-8.5v2.06a7 7 0 0 1 0 12.88v2.06a9 9 0 0 0 0-17z"/></svg></button><div class="ps-music-pop" hidden></div>';const btn=dock.querySelector('button'),pop=dock.querySelector('.ps-music-pop');const originalParent=sound.parentElement,originalNext=sound.nextSibling;const mini=sound.cloneNode(true);mini.id='psMiniSound';mini.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));mini.querySelectorAll('button[data-sound]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.music-option[data-sound="'+b.dataset.sound+'"]')?.click();mini.querySelectorAll('[data-sound]').forEach(x=>x.classList.toggle('active',x.dataset.sound===b.dataset.sound));}));const vol=mini.querySelector('input[type=range]');if(vol)vol.addEventListener('input',()=>{const main=$('volume');if(main){main.value=vol.value;main.dispatchEvent(new Event('input',{bubbles:true}));}});pop.append(mini);dock.hidden=false;document.body.append(dock);btn.addEventListener('click',()=>{pop.hidden=!pop.hidden;btn.setAttribute('aria-expanded',String(!pop.hidden));if(!pop.hidden){const active=document.querySelector('.music-option.active')?.dataset.sound||'off';mini.querySelectorAll('[data-sound]').forEach(x=>x.classList.toggle('active',x.dataset.sound===active));const mv=mini.querySelector('input[type=range]');if(mv)mv.value=$('volume')?.value||25;}});const sync=()=>{dock.hidden=false;};document.addEventListener('fullscreenchange',sync);$('fullscreenTimer')?.addEventListener('click',()=>setTimeout(sync,100));}
+ if(card&&sound){
+  const dock=document.createElement('div');dock.className='ps-music-dock';
+  dock.innerHTML='<button type="button" aria-label="Sound settings" title="Sound settings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a3.5 3.5 0 0 0-2-3.16v6.32a3.5 3.5 0 0 0 2-3.16zm-2-8.5v2.06a7 7 0 0 1 0 12.88v2.06a9 9 0 0 0 0-17z"/></svg></button><div class="ps-music-pop" hidden></div>';
+  const btn=dock.querySelector('button'),pop=dock.querySelector('.ps-music-pop');
+  const mini=sound.cloneNode(true);mini.id='psMiniSound';
+  mini.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  mini.querySelectorAll('button[data-sound]').forEach(b=>b.addEventListener('click',()=>{
+   const source=document.querySelector('#view-sound .music-option[data-sound="'+b.dataset.sound+'"]')||document.querySelector('.music-option[data-sound="'+b.dataset.sound+'"]');
+   source?.click();
+   mini.querySelectorAll('[data-sound]').forEach(x=>x.classList.toggle('active',x.dataset.sound===b.dataset.sound));
+  }));
+  const vol=mini.querySelector('input[type=range]');
+  if(vol)vol.addEventListener('input',()=>{const main=$('volume');if(main){main.value=vol.value;main.dispatchEvent(new Event('input',{bubbles:true}));}});
+  pop.append(mini);card.append(dock);
+  const expanded=()=>card.classList.contains('timer-focus-fullscreen')||document.fullscreenElement===card||card.matches(':fullscreen');
+  const sync=()=>{
+   const show=expanded();dock.hidden=!show;
+   if(!show){pop.hidden=true;btn.setAttribute('aria-expanded','false');}
+  };
+  sync();
+  btn.addEventListener('click',()=>{
+   pop.hidden=!pop.hidden;btn.setAttribute('aria-expanded',String(!pop.hidden));
+   if(!pop.hidden){
+    const active=document.querySelector('.music-option.active')?.dataset.sound||'off';
+    mini.querySelectorAll('[data-sound]').forEach(x=>x.classList.toggle('active',x.dataset.sound===active));
+    const mv=mini.querySelector('input[type=range]');if(mv)mv.value=$('volume')?.value||25;
+   }
+  });
+  document.addEventListener('fullscreenchange',sync);
+  const classObserver=new MutationObserver(sync);classObserver.observe(card,{attributes:true,attributeFilter:['class']});
+  $('fullscreenTimer')?.addEventListener('click',()=>setTimeout(sync,120));
+ }
  // Randomise each rival squad from the full available roster while keeping the selected rival trainer identity.
  const battleButton=$('startBattle');if(battleButton){const originalClick=()=>{};const observer=new MutationObserver(()=>{});/* battle roster randomisation is applied at the source below */}
 })();
@@ -3780,7 +3848,7 @@ body{background:radial-gradient(ellipse at 10% 12%,#fffaf0 0 20%,transparent 55%
 
 <style id="pokestudy-v78-fixed-viewport-sound-dock">
 /* Sound dock follows the marked reference: bottom-right, with a single horizontal track row above it. */
-.ps-music-dock{position:fixed!important;right:24px!important;bottom:24px!important;z-index:10050!important}
+.ps-music-dock{position:absolute!important;right:22px!important;bottom:18px!important;z-index:10050!important}
 .ps-music-pop{bottom:calc(100% + 12px)!important;right:0!important;width:max-content!important;max-width:min(94vw,760px)!important;padding:10px 12px!important}
 .ps-music-pop .music-row{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important}
 .ps-music-pop .music-option{flex:0 0 auto!important;white-space:nowrap!important}
