@@ -2803,12 +2803,12 @@ function breakPulse(){const left=Math.max(0,Math.ceil((breakEndAt-Date.now())/10
 function beginBreak(){
  if(breakInterval){clearInterval(breakInterval);breakInterval=null;}
  const chosen=Math.max(1,Math.min(60,Number($('breakMinutes')?.value||5)));
- breakWasFocusRunning=true;
+ breakWasFocusRunning=remaining>0;
  if(running){tick();if(running)stop();}
  if(remaining<=0){toast('This focus session is complete. Choose a new session before taking another break.');breakWasFocusRunning=false;return;}
  breakEndAt=Date.now()+chosen*60000;
  try{localStorage.setItem(BREAK_STATE_KEY,JSON.stringify({endAt:breakEndAt,focusRemaining:remaining,wasRunning:breakWasFocusRunning}));}catch{toast('Could not save break state. Please keep this tab open.');}
- if($('status'))$('status').textContent='BREAK TIME — ENJOY YOUR PAUSE';
+ if($('status'))$('status').textContent='RECOVERY TIME — YOU EARNED IT';
  if($('timerHint'))$('timerHint').textContent='Focus is paused. Enjoy your break; your session resumes automatically when it ends.';
  breakPulse();breakInterval=setInterval(breakPulse,250);
 }
@@ -2823,7 +2823,7 @@ try{
  if(savedBreak && Number.isFinite(Number(savedBreak.endAt))){
   remaining=Math.max(0,Number(savedBreak.focusRemaining)||0);breakWasFocusRunning=!!savedBreak.wasRunning;breakEndAt=Number(savedBreak.endAt);
   updateTimerProgress();
-  if(breakEndAt<=Date.now())finishBreak();else{if($('status'))$('status').textContent='BREAK TIME — ENJOY YOUR PAUSE';if($('timerHint'))$('timerHint').textContent='Your break is continuing. Focus resumes automatically when it ends.';breakPulse();breakInterval=setInterval(breakPulse,250);}
+  if(breakEndAt<=Date.now())finishBreak();else{if($('status'))$('status').textContent='RECOVERY TIME — YOU EARNED IT';if($('timerHint'))$('timerHint').textContent='Your break is continuing. Focus resumes automatically when it ends.';breakPulse();breakInterval=setInterval(breakPulse,250);}
  }
 }catch(err){clearBreakState();}
 render();renderTrainerHud();$('clock').textContent=fmt(remaining);const welcomed=localStorage.getItem('pokeStudy.welcomed')==='yes';if(!welcomed){$('welcomeOverlay').classList.add('open')}else if(!data.trainerChosen)openTrainerPicker();else if(!data.starterChosen)openStarter();if(data.pendingEncounter)showEncounter(data.pendingEncounter);$('welcomeStart').addEventListener('click',()=>{$('welcomeOverlay').classList.remove('open');localStorage.setItem('pokeStudy.welcomed','yes');if(!data.trainerChosen)openTrainerPicker();else if(!data.starterChosen)openStarter()});})();
@@ -3723,30 +3723,3 @@ body{background:radial-gradient(ellipse at 10% 12%,#fffaf0 0 20%,transparent 55%
 #encounterOverlay .ball-picker-menu[hidden]{display:none!important}
 #encounterOverlay .ball-option{min-height:42px!important}
 </style>
-
-
-<style id="v71-timer-layout-and-break-state-fix">
-/* Break mode is unmistakable and visually separate from the focus timer. */
-#pokeStudyBreakBanner{position:relative!important;z-index:20!important;display:none;align-items:center!important;justify-content:space-between!important;gap:20px!important;width:min(1100px,calc(100% - 32px))!important;margin:18px auto!important;padding:18px 24px!important;border:2px solid #9bcbb5!important;border-bottom:5px solid #6eaa91!important;border-radius:20px!important;background:linear-gradient(110deg,#e7f7e9,#f8f3d9)!important;box-shadow:0 8px 22px #294d3b20!important;color:#294b3b!important}
-#pokeStudyBreakBanner.active{display:flex!important}
-#pokeStudyBreakBanner .break-banner-copy{display:flex!important;flex-direction:column!important;gap:5px!important}
-#pokeStudyBreakBanner .break-banner-kicker{font-size:11px!important;font-weight:900!important;letter-spacing:2px!important}
-#pokeStudyBreakBanner .break-banner-clock{font-size:clamp(34px,5vw,58px)!important;line-height:1!important;font-weight:900!important;color:#294b3b!important;font-variant-numeric:tabular-nums!important}
-#pokeStudyBreakBanner .break-banner-note{font-size:13px!important;color:#607c6b!important}
-#pokeStudyBreakBanner #pokeStudyEndBreak{flex:0 0 auto!important;min-height:44px!important;padding:10px 18px!important;border:1px solid #6eaa91!important;border-radius:999px!important;background:#fffdf5!important;color:#294b3b!important;font-weight:900!important;cursor:pointer!important}
-/* Two-column timer composition prevents the Pikachu artwork from covering controls. */
-#view-timer .timer-card{display:grid!important;grid-template-columns:minmax(190px,27%) minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:clamp(14px,2.2vw,30px)!important;align-items:center!important;overflow:hidden!important}
-#view-timer .timer-card #timerPikachuArt{position:relative!important;grid-column:1!important;grid-row:1!important;left:auto!important;top:auto!important;transform:none!important;display:block!important;width:100%!important;height:clamp(170px,25vw,270px)!important;max-width:300px!important;object-fit:contain!important;object-position:center bottom!important;margin:0 auto!important;z-index:1!important;pointer-events:none!important}
-#view-timer .timer-card .timer-main{grid-column:2!important;grid-row:1!important;width:100%!important;min-width:0!important;margin:0!important;position:relative!important;z-index:2!important}
-#view-timer .timer-card .timer-dock{grid-column:1/-1!important;grid-row:2!important;width:100%!important;min-width:0!important}
-#view-timer .timer-card .timer-main .controls{width:100%!important;max-width:100%!important;gap:8px!important;flex-wrap:wrap!important}
-#view-timer .timer-card .timer-main .controls #start{min-width:150px!important;max-width:100%!important}
-@media(max-width:760px){
- #pokeStudyBreakBanner{width:calc(100% - 20px)!important;padding:14px!important;gap:10px!important;flex-wrap:wrap!important}
- #view-timer .timer-card{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;row-gap:8px!important}
- #view-timer .timer-card #timerPikachuArt{grid-column:1!important;grid-row:1!important;width:min(62%,240px)!important;height:150px!important;margin:0 auto!important}
- #view-timer .timer-card .timer-main{grid-column:1!important;grid-row:2!important;width:100%!important}
- #view-timer .timer-card .timer-dock{grid-column:1!important;grid-row:3!important}
-}
-</style>
-
