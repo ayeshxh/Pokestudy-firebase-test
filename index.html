@@ -1418,6 +1418,18 @@ body:before{
 </style>
 
 <meta name="pokestudy-version" content="62">
+
+<style id="v70-break-banner-ui">
+#pokeStudyBreakBanner{display:none;position:sticky;top:8px;z-index:9999;width:min(920px,calc(100% - 28px));margin:12px auto 18px;padding:18px 22px;border:2px solid #77b9a6;border-radius:22px;background:linear-gradient(120deg,#e1f8e9,#d9f3f5 55%,#fff1cc);box-shadow:0 12px 32px rgba(35,89,82,.18);color:#214c55;align-items:center;justify-content:space-between;gap:18px}
+#pokeStudyBreakBanner.active{display:flex}
+#pokeStudyBreakBanner .break-banner-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+#pokeStudyBreakBanner .break-banner-kicker{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+#pokeStudyBreakBanner .break-banner-clock{font-size:clamp(30px,5vw,48px);font-weight:950;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+#pokeStudyBreakBanner .break-banner-note{font-size:12px;opacity:.82}
+#pokeStudyBreakBanner button{flex:0 0 auto;border:0;border-radius:13px;padding:12px 17px;background:#315d68;color:white;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #21434d}
+#start:disabled{opacity:.48!important;cursor:not-allowed!important;filter:grayscale(.35)}
+@media(max-width:600px){#pokeStudyBreakBanner{padding:14px;align-items:flex-start}#pokeStudyBreakBanner button{padding:10px;font-size:11px}}
+</style>
 </head>
 <body>
 <button class="help-menu-trigger" id="helpMenuTrigger" type="button" aria-expanded="false" aria-controls="trainerGuide">☰ <span>TRAINER GUIDE</span></button>
@@ -1801,7 +1813,7 @@ function playSessionCompletionChime(){
 }
 function showSessionCelebration(r){if(!r)return;document.getElementById('sessionCelebration')?.remove();const overlay=document.createElement('div');overlay.id='sessionCelebration';overlay.className='ps-session-celebration';overlay.innerHTML=`<section class="ps-session-celebration-card" role="dialog" aria-modal="true" aria-labelledby="sessionCelebrateTitle"><div class="ps-session-confetti">✦　✧　✦</div><div class="ps-session-celebrate-eyebrow">POKÉSTUDY · TRAINER REWARD REPORT</div><h2 id="sessionCelebrateTitle">You did it, Trainer! 🎉</h2><p class="ps-session-celebrate-sub">${r.elapsed} focused minutes of ${escapeHTML(r.subject)}. Your effort has been saved.</p><div class="ps-session-reward-grid"><div><b>+${r.trainerXP}</b><small>Trainer XP</small></div><div><b>+${r.pokemonXP}</b><small>${escapeHTML(r.partnerName)} XP</small></div><div><b>+${r.friendship}</b><small>Friendship Bank</small></div><div><b>+${r.poke}</b><small>Poké Balls</small></div><div><b>+${r.battleCredits}</b><small>Battle credits</small></div><div><b>+${r.stones}</b><small>Evolution stones</small></div></div><p class="ps-session-reward-note">Battle progress: ${r.battleRemainder}/45 min · Evolution progress: ${r.stoneMinutes>=0?'+':''}${r.stoneMinutes} min · ${r.encounter}</p><button type="button" class="ps-session-celebrate-close">CONTINUE</button></section>`;document.body.append(overlay);const close=()=>overlay.remove();overlay.querySelector('.ps-session-celebrate-close').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close()});overlay.querySelector('.ps-session-celebrate-close').focus();}
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function tick(){remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));updateTimerProgress();if(remaining<=0){stop();$('strictMode').checked=false;const saved=record(true);if(saved){playSessionCompletionChime();showSessionCelebration(lastSessionRewardSummary);}else toast('Session ended, but rewards could not be recorded. Please try again.');$('status').textContent='YOU DID IT, TRAINER! 🎉';$('timerHint').textContent='Your Pokémon is proud of you. Your timer is complete — choose the next duration when you are ready.'}}function start(){if(running)return;endAt=Date.now()+remaining*1000;running=true;$('clock').classList.add('running');$('start').textContent=$('strictMode').checked?'STRICT SESSION ACTIVE':'Pause';$('status').textContent='TRAINER, YOU GOT THIS ♡';$('timerHint').textContent=$('strictMode').checked?'Strict Mode is on. Stay with your mission until the timer ends.':'One question, one page, one step at a time.';$('reset').disabled=!!$('strictMode').checked;$('finish').disabled=!!$('strictMode').checked;interval=setInterval(tick,250)}function stop(){running=false;$('clock').classList.remove('running');clearInterval(interval);$('start').textContent='START TRAINING';$('reset').disabled=false;$('finish').disabled=false}function record(completed=false){
+function tick(){remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));updateTimerProgress();if(remaining<=0){stop();$('strictMode').checked=false;const saved=record(true);if(saved){playSessionCompletionChime();showSessionCelebration(lastSessionRewardSummary);}else toast('Session ended, but rewards could not be recorded. Please try again.');$('status').textContent='YOU DID IT, TRAINER! 🎉';$('timerHint').textContent='Your Pokémon is proud of you. Your timer is complete — choose the next duration when you are ready.'}}function start(){if(running)return;if(breakInterval){if(typeof toast==='function')toast('Your break is still running. End the break before starting focus.');return;}endAt=Date.now()+remaining*1000;running=true;$('clock').classList.add('running');$('start').textContent=$('strictMode').checked?'STRICT SESSION ACTIVE':'Pause';$('status').textContent='TRAINER, YOU GOT THIS ♡';$('timerHint').textContent=$('strictMode').checked?'Strict Mode is on. Stay with your mission until the timer ends.':'One question, one page, one step at a time.';$('reset').disabled=!!$('strictMode').checked;$('finish').disabled=!!$('strictMode').checked;interval=setInterval(tick,250)}function stop(){running=false;$('clock').classList.remove('running');clearInterval(interval);$('start').textContent='START TRAINING';$('reset').disabled=false;$('finish').disabled=false}function record(completed=false){
  const before={trainerXP:Number(data.xp)||0,pokemonXP:Number((data.pokemonXP||{})[String(data.companion)]||0),friendship:Number(data.friendshipPoints)||0,poke:Number(data.ballInventory?.poke??data.balls??0),battleCredits:Number(data.battleCredits)||0,stoneMinutes:Number(data.evolutionStudyMinutes)||0,stones:Object.values(data.evolutionItems||{}).reduce((a,b)=>a+(Number(b)||0),0)};
  const rawElapsed=completed?duration:Math.floor((duration*60-remaining)/60);
  const elapsed=Math.max(0,Math.min(duration,Number(rawElapsed)||0));
@@ -2777,14 +2789,15 @@ const BREAK_STATE_KEY='pokeStudy.breakState.v1';
 let breakInterval=null, breakEndAt=0, breakWasFocusRunning=false;
 const breakBtn=$('startBreak');
 function clearBreakState(){try{localStorage.removeItem(BREAK_STATE_KEY)}catch{}}
-function paintBreak(seconds){const n=Math.max(0,seconds|0);if(breakBtn){breakBtn.classList.toggle('active',n>0);breakBtn.textContent=n>0?'☕ BREAK '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):'☕ START BREAK';}}
-function finishBreak(){
- if(breakInterval){clearInterval(breakInterval);breakInterval=null;}
- const resume=breakWasFocusRunning;breakWasFocusRunning=false;breakEndAt=0;clearBreakState();paintBreak(0);
- if($('status'))$('status').textContent='BREAK COMPLETE — BACK TO FOCUS';
- if($('timerHint'))$('timerHint').textContent='Break complete. Your focus session is continuing.';
- if(typeof toast==='function')toast('Break complete, trainer! Back to your session. 🌿');
- if(resume && !running && remaining>0)start();
+function ensureBreakBanner(){let el=document.getElementById('pokeStudyBreakBanner');if(!el){el=document.createElement('section');el.id='pokeStudyBreakBanner';el.setAttribute('role','status');el.setAttribute('aria-live','polite');el.innerHTML='<div class=\"break-banner-copy\"><span class=\"break-banner-kicker\">☕ YOUR BREAK IS IN PROGRESS</span><strong class=\"break-banner-clock\" id=\"pokeStudyBreakClock\">05:00</strong><span class=\"break-banner-note\">Focus is paused. Your session will resume automatically when the break ends.</span></div><button type=\"button\" id=\"pokeStudyEndBreak\">END BREAK &amp; RESUME</button>';const card=document.querySelector('.timer-card')||document.querySelector('#view-timer');if(card&&card.parentNode)card.parentNode.insertBefore(el,card);else document.body.prepend(el);el.querySelector('#pokeStudyEndBreak').addEventListener('click',()=>finishBreak(true));}return el;}
+function paintBreak(seconds){const n=Math.max(0,seconds|0);const active=n>0||!!breakInterval;const banner=ensureBreakBanner();banner.classList.toggle('active',active);const clock=banner.querySelector('#pokeStudyBreakClock');if(clock)clock.textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');if(breakBtn){breakBtn.classList.toggle('active',active);breakBtn.textContent=active?'☕ BREAK IN PROGRESS':'☕ START BREAK';breakBtn.disabled=active;}const startBtn=$('start');if(startBtn){startBtn.disabled=active;startBtn.setAttribute('aria-disabled',active?'true':'false');if(active)startBtn.textContent='BREAK IN PROGRESS';else if(!running)startBtn.textContent='START TRAINING';}}
+function finishBreak(manual=false){
+  if(breakInterval){clearInterval(breakInterval);breakInterval=null;}
+  const resume=breakWasFocusRunning;breakWasFocusRunning=false;breakEndAt=0;clearBreakState();paintBreak(0);
+  if($('status'))$('status').textContent=manual?'BREAK ENDED — BACK TO FOCUS':'BREAK COMPLETE — BACK TO FOCUS';
+  if($('timerHint'))$('timerHint').textContent=manual?'Your break ended early. Your focus session is resuming.':'Break complete. Your focus session is continuing.';
+  if(typeof toast==='function')toast(manual?'Break ended. Back to your session! 🌿':'Break complete, trainer! Back to your session. 🌿');
+  if(resume && !running && remaining>0)start();
 }
 function breakPulse(){const left=Math.max(0,Math.ceil((breakEndAt-Date.now())/1000));paintBreak(left);if(left<=0)finishBreak();else{try{localStorage.setItem(BREAK_STATE_KEY,JSON.stringify({endAt:breakEndAt,focusRemaining:remaining,wasRunning:breakWasFocusRunning}))}catch{}}}
 function beginBreak(){
